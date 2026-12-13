@@ -1,0 +1,127 @@
+import { ConceptCard } from '../../components/ConceptCard';
+import { SectionHeading } from '../../components/ui/Surfaces';
+import { CONCEPTS } from '../../data/concepts';
+import { scrollToId } from '../../lib/scroll';
+import { HeroFigure } from './HeroFigure';
+
+export function HomePage() {
+  return (
+    <>
+      <section className="hero">
+        <div className="container hero__grid">
+          <div className="hero__content">
+            <p className="eyebrow">
+              <span className="eyebrow__mark" aria-hidden="true" />
+              Physics learning and experimentation
+            </p>
+            <h1 className="hero__title">
+              PHYS<span className="hero__slashes">//</span>LAB
+            </h1>
+            <p className="hero__tagline">Explore the physics behind everything.</p>
+            <p className="hero__intro">
+              Physics is more than equations and definitions. It&apos;s the science behind how our
+              world works. Explore fundamental concepts, experiment with variables, and discover
+              the relationships that govern motion, forces, and energy.
+            </p>
+            <div className="hero__actions">
+              <a className="btn btn--primary" href="#/gravity">
+                Open Gravity Lab <span aria-hidden="true">→</span>
+              </a>
+              <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
+                Browse concepts
+              </button>
+            </div>
+            <dl className="hero__stats">
+              <div>
+                <dt>Concepts</dt>
+                <dd>08</dd>
+              </div>
+              <div>
+                <dt>Live modules</dt>
+                <dd>01</dd>
+              </div>
+              <div>
+                <dt>Rendering</dt>
+                <dd>2D</dd>
+              </div>
+            </dl>
+          </div>
+          <HeroFigure />
+        </div>
+      </section>
+
+      <section className="section section--offer">
+        <div className="container">
+          <div className="offer">
+            <div className="offer__lead">
+              <p className="eyebrow">Inside the lab</p>
+              <h2>Change a variable. See what happens.</h2>
+              <p>
+                Every module pairs a short explanation with a working simulation and a structured
+                experiment. You set the conditions, the lab computes the motion from established
+                equations, and the measurements update as the object moves.
+              </p>
+            </div>
+            <ul className="offer__list">
+              <li>
+                <span className="offer__index">01</span>
+                <h3>Understand</h3>
+                <p>Concise explanations of the concept, the equations and the assumptions behind them.</p>
+              </li>
+              <li>
+                <span className="offer__index">02</span>
+                <h3>Simulate</h3>
+                <p>
+                  Live 2D experiments with adjustable gravity, geometry and initial conditions.
+                </p>
+              </li>
+              <li>
+                <span className="offer__index">03</span>
+                <h3>Test</h3>
+                <p>Guided experiments that turn a formula into a result you can check yourself.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="concepts">
+        <div className="container">
+          <SectionHeading
+            index="01"
+            eyebrow="Concept library"
+            title="The physics that shapes our world."
+            description="Gravity is fully implemented. The remaining modules are in development and will open in later phases."
+          />
+          <div className="concept-grid">
+            {CONCEPTS.map((concept, index) => (
+              <ConceptCard key={concept.id} concept={concept} index={index} />
+            ))}
+          </div>
+          <p className="concept-note">
+            <span className="concept-note__mark" aria-hidden="true" />
+            More modules arrive with the same structure: concept, simulator, experiments.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--cta">
+        <div className="container">
+          <div className="cta-band">
+            <div className="cta-band__text">
+              <p className="eyebrow">Module 01 · Online</p>
+              <h2>Gravity, from formula to falling object.</h2>
+              <p>
+                Set the gravitational acceleration, choose a planet, change mass and height, then
+                compare two objects side by side.
+              </p>
+            </div>
+            <a className="btn btn--primary" href="#/gravity">
+              Enter Gravity Lab <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -9,12 +9,13 @@ export function Footer() {
           <p>Explore the physics behind everything.</p>
         </div>
         <div className="footer__meta">
-          <span>Phase 01 · Gravity online</span>
-          <span>Idealised models · no air resistance</span>
+          <span>Phase 02 · Gravity + Inertia online</span>
+          <span>Idealised models · SI units</span>
         </div>
         <nav className="footer__links" aria-label="Footer navigation">
           <a href="#/">Home</a>
           <a href="#/gravity">Gravity Lab</a>
+          <a href="#/inertia">Inertia Lab</a>
         </nav>
       </div>
     </footer>

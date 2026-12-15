@@ -1,3 +1,5 @@
+import { EquationCard } from '../../components/ui/EquationCard';
+
 export function UnderstandingGravity() {
   return (
     <div className="understand">
@@ -50,71 +52,36 @@ export function UnderstandingGravity() {
       </div>
 
       <div className="equations">
-        <div className="equation-card">
-          <div className="equation-card__head">
-            <span className="equation-card__tag">Weight</span>
-            <span className="equation-card__name">Gravitational force</span>
-          </div>
-          <p className="equation-card__formula">F = m g</p>
-          <dl className="equation-card__terms">
-            <div>
-              <dt>F</dt>
-              <dd>gravitational force (weight), in newtons (N)</dd>
-            </div>
-            <div>
-              <dt>m</dt>
-              <dd>mass, in kilograms (kg)</dd>
-            </div>
-            <div>
-              <dt>g</dt>
-              <dd>gravitational acceleration, in m/s²</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="equation-card">
-          <div className="equation-card__head">
-            <span className="equation-card__tag">Free fall 01</span>
-            <span className="equation-card__name">Velocity</span>
-          </div>
-          <p className="equation-card__formula">v = u + g t</p>
-          <dl className="equation-card__terms">
-            <div>
-              <dt>u</dt>
-              <dd>initial velocity in the direction of gravity, in m/s</dd>
-            </div>
-            <div>
-              <dt>v</dt>
-              <dd>final velocity after time t, in m/s</dd>
-            </div>
-            <div>
-              <dt>t</dt>
-              <dd>elapsed time, in seconds (s)</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="equation-card">
-          <div className="equation-card__head">
-            <span className="equation-card__tag">Free fall 02</span>
-            <span className="equation-card__name">Displacement</span>
-          </div>
-          <p className="equation-card__formula">s = u t + ½ g t²</p>
-          <dl className="equation-card__terms">
-            <div>
-              <dt>s</dt>
-              <dd>displacement in the direction of gravity, in metres (m)</dd>
-            </div>
-            <div>
-              <dt>u</dt>
-              <dd>initial velocity in the direction of gravity, in m/s</dd>
-            </div>
-            <div>
-              <dt>g</dt>
-              <dd>gravitational acceleration, in m/s²</dd>
-            </div>
-          </dl>
-        </div>
+        <EquationCard
+          tag="Weight"
+          name="Gravitational force"
+          formula="F = m g"
+          terms={[
+            { symbol: 'F', meaning: 'gravitational force (weight), in newtons (N)' },
+            { symbol: 'm', meaning: 'mass, in kilograms (kg)' },
+            { symbol: 'g', meaning: 'gravitational acceleration, in m/s²' },
+          ]}
+        />
+        <EquationCard
+          tag="Free fall 01"
+          name="Velocity"
+          formula="v = u + g t"
+          terms={[
+            { symbol: 'u', meaning: 'initial velocity in the direction of gravity, in m/s' },
+            { symbol: 'v', meaning: 'final velocity after time t, in m/s' },
+            { symbol: 't', meaning: 'elapsed time, in seconds (s)' },
+          ]}
+        />
+        <EquationCard
+          tag="Free fall 02"
+          name="Displacement"
+          formula="s = u t + ½ g t²"
+          terms={[
+            { symbol: 's', meaning: 'displacement in the direction of gravity, in metres (m)' },
+            { symbol: 'u', meaning: 'initial velocity in the direction of gravity, in m/s' },
+            { symbol: 'g', meaning: 'gravitational acceleration, in m/s²' },
+          ]}
+        />
       </div>
     </div>
   );

@@ -35,6 +35,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: "Newton's first law",
     description:
       'Objects keep doing what they are already doing until a net force acts on them. Explore mass as a measure of resistance to change.',
+    path: '/inertia',
   },
   {
     id: 'motion',

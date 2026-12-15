@@ -1,0 +1,123 @@
+/* ---------- Live graphs ---------- */
+
+.graph-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.graph-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-soft);
+}
+
+.graph-panel__head h3 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.graph-panel__head p {
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.graph-panel__badge {
+  padding: 3px 7px;
+  border: 1px solid rgba(63, 224, 207, 0.28);
+  border-radius: 5px;
+  background: rgba(63, 224, 207, 0.07);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.graph-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.graph-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.graph-card {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  background: var(--panel);
+}
+
+.graph-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.graph-card__head h4 {
+  font-family: var(--font-display);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+.graph-card__head span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.graph-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 158px;
+}
+
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 980px) {
+  .graph-grid,
+  .graph-grid--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .graph-canvas-wrap {
+    height: 172px;
+  }
+}
+
+@media (max-width: 520px) {
+  .graph-panel__head {
+    padding: 11px 13px;
+  }
+
+  .graph-panel__head p {
+    display: none;
+  }
+
+  .graph-card {
+    padding: 10px 10px 11px;
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Button, SegmentedControl } from '../../../components/ui/Controls';
 import { formatNumber } from '../../../lib/format';
 import { SIM_SPEEDS, type GravitySimConfig, type SimSpeed } from './config';
+import { GravityGraphs } from './GravityGraphs';
 import { Readouts } from './Readouts';
 import { SimulationCanvas } from './SimulationCanvas';
 import { SimulatorControls } from './SimulatorControls';
@@ -86,6 +87,10 @@ export function GravitySimulator({ config, onChange, resetSignal }: GravitySimul
 
       <div className="sim__readouts">
         <Readouts sim={sim} gravity={config.gravity} comparison={config.comparison} />
+      </div>
+
+      <div className="sim__graphs">
+        <GravityGraphs bodies={sim.bodies} time={sim.time} endTime={sim.endTime} />
       </div>
 
       <aside className="sim__panel">

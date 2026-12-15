@@ -1,3 +1,4 @@
+import { MONO, hexAlpha, niceStep } from '../../../lib/canvas';
 import type { ObjectShape } from './config';
 
 const PALETTE = {
@@ -11,7 +12,6 @@ const PALETTE = {
   dim: 'rgba(120, 142, 166, 0.5)',
 };
 
-const MONO = '"JetBrains Mono", ui-monospace, monospace';
 const LABEL_GAP = 13;
 
 export interface RenderBody {
@@ -326,21 +326,4 @@ function drawShape(
   }
   ctx.fill();
   ctx.stroke();
-}
-
-function niceStep(span: number): number {
-  if (!(span > 0) || !Number.isFinite(span)) return 1;
-  const exponent = Math.floor(Math.log10(span));
-  const base = 10 ** exponent;
-  const fraction = span / base;
-  const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
-  return nice * base;
-}
-
-function hexAlpha(hex: string, alpha: number): string {
-  const clean = hex.replace('#', '');
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }

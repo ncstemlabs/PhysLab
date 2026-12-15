@@ -5,15 +5,23 @@ interface ButtonProps {
   onClick?: () => void;
   variant?: 'primary' | 'secondary' | 'ghost';
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
-export function Button({ children, onClick, variant = 'secondary', ariaLabel }: ButtonProps) {
+export function Button({
+  children,
+  onClick,
+  variant = 'secondary',
+  ariaLabel,
+  disabled = false,
+}: ButtonProps) {
   return (
     <button
       type="button"
       className={`btn btn--${variant}`}
       onClick={onClick}
       aria-label={ariaLabel}
+      disabled={disabled}
     >
       {children}
     </button>
@@ -30,6 +38,7 @@ interface SliderProps {
   unit: string;
   digits?: number;
   hint?: string;
+  tip?: string;
   onChange: (value: number) => void;
 }
 
@@ -43,17 +52,22 @@ export function Slider({
   unit,
   digits = 2,
   hint,
+  tip,
   onChange,
 }: SliderProps) {
   const percent = ((value - min) / (max - min)) * 100;
   const fill = { '--fill': `${Math.max(0, Math.min(100, percent))}%` } as CSSProperties;
+  const hintId = hint ? `${id}-hint` : undefined;
 
   return (
     <div className="control">
       <div className="control__head">
-        <label className="control__label" htmlFor={id}>
-          {label}
-        </label>
+        <span className="control__label-wrap">
+          <label className="control__label" htmlFor={id}>
+            {label}
+          </label>
+          {tip ? <InfoTip text={tip} /> : null}
+        </span>
         <span className="control__value">
           {value.toFixed(digits)}
           <span className="control__unit">{unit}</span>
@@ -68,10 +82,26 @@ export function Slider({
         step={step}
         value={value}
         style={fill}
+        aria-describedby={hintId}
         onChange={(event) => onChange(Number(event.target.value))}
       />
-      {hint ? <p className="control__hint">{hint}</p> : null}
+      {hint ? (
+        <p className="control__hint" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
     </div>
+  );
+}
+
+export function InfoTip({ text }: { text: string }) {
+  return (
+    <span className="info-tip" tabIndex={0} role="note" aria-label={text}>
+      <span aria-hidden="true">?</span>
+      <span className="info-tip__bubble" role="tooltip">
+        {text}
+      </span>
+    </span>
   );
 }
 

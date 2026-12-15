@@ -6,6 +6,11 @@ interface NavBarProps {
   path: string;
 }
 
+const LAB_LINKS = [
+  { path: '/gravity', label: 'Gravity Lab' },
+  { path: '/inertia', label: 'Inertia Lab' },
+] as const;
+
 export function NavBar({ path }: NavBarProps) {
   const [open, setOpen] = useState(false);
 
@@ -51,15 +56,18 @@ export function NavBar({ path }: NavBarProps) {
           <button className="nav__link nav__link--button" type="button" onClick={goToConcepts}>
             Concepts
           </button>
-          <a
-            className={`nav__link${path === '/gravity' ? ' is-active' : ''}`}
-            href="#/gravity"
-            aria-current={path === '/gravity' ? 'page' : undefined}
-          >
-            Gravity Lab
-          </a>
+          {LAB_LINKS.map((lab) => (
+            <a
+              key={lab.path}
+              className={`nav__link${path === lab.path ? ' is-active' : ''}`}
+              href={`#${lab.path}`}
+              aria-current={path === lab.path ? 'page' : undefined}
+            >
+              {lab.label}
+            </a>
+          ))}
           <a className="btn btn--primary btn--sm nav__cta" href="#/gravity">
-            Enter lab
+            Start a lab <span aria-hidden="true">→</span>
           </a>
         </nav>
 
@@ -84,10 +92,18 @@ export function NavBar({ path }: NavBarProps) {
           <button className="nav__mobile-link" type="button" onClick={goToConcepts}>
             Concepts
           </button>
-          <a className="nav__mobile-link" href="#/gravity" onClick={() => setOpen(false)}>
-            Gravity Lab
-          </a>
-          <span className="nav__mobile-note">More modules are in development.</span>
+          {LAB_LINKS.map((lab) => (
+            <a
+              key={lab.path}
+              className={`nav__mobile-link${path === lab.path ? ' is-active' : ''}`}
+              href={`#${lab.path}`}
+              onClick={() => setOpen(false)}
+              aria-current={path === lab.path ? 'page' : undefined}
+            >
+              {lab.label}
+            </a>
+          ))}
+          <span className="nav__mobile-note">Two labs are live. More modules are in development.</span>
         </nav>
       ) : null}
     </header>

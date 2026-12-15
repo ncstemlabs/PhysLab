@@ -1,35 +1,44 @@
 :root {
-  --bg: #06090e;
-  --panel: #0b111a;
-  --panel-soft: #090f16;
+  --bg: #05080d;
+  --bg-deep: #03060a;
+  --panel: #0a111b;
+  --panel-soft: #070c14;
+  --panel-raised: #0d1623;
 
-  --line: #18222f;
-  --line-strong: #243244;
+  --line: rgba(148, 180, 214, 0.13);
+  --line-strong: rgba(148, 180, 214, 0.24);
 
-  --text: #e6edf6;
-  --text-muted: #94a5b8;
-  --text-dim: #697a8d;
+  --text: #e9eff8;
+  --text-muted: #9cadc1;
+  --text-dim: #6c7f95;
 
-  --accent: #4c9dff;
-  --accent-soft: rgba(76, 157, 255, 0.12);
-  --accent-strong: #1f63d8;
-  --cyan: #35e0d0;
-  --amber: #e8b168;
+  --accent: #5b9dff;
+  --accent-soft: rgba(91, 157, 255, 0.12);
+  --accent-strong: #2f6fe4;
+  --cyan: #3fe0cf;
+  --cyan-soft: rgba(63, 224, 207, 0.1);
+  --amber: #f2b45f;
+  --red: #ff7d7d;
+  --green: #6ee7a8;
 
-  --body-a: #35e0d0;
-  --body-b: #6b9dff;
+  --body-a: #3fe0cf;
+  --body-b: #7aa7ff;
 
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --radius: 14px;
-  --container: 1180px;
-  --nav-h: 64px;
-  --shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.95);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --container: 1200px;
+  --nav-h: 66px;
+  --shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.95);
+  --shadow-soft: 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (max-width: 860px) {
   :root {
-    --nav-h: 58px;
+    --nav-h: 60px;
   }
 }

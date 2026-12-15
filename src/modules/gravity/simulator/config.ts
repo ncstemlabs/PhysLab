@@ -50,8 +50,8 @@ export interface BodyMeta {
 }
 
 export const BODIES: readonly BodyMeta[] = [
-  { id: 'A', label: 'Object A', color: '#35e0d0' },
-  { id: 'B', label: 'Object B', color: '#6b9dff' },
+  { id: 'A', label: 'Object A', color: '#3fe0cf' },
+  { id: 'B', label: 'Object B', color: '#7aa7ff' },
 ];
 
 export function presetForGravity(gravity: number) {

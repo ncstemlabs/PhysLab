@@ -3,8 +3,8 @@ export function HeroFigure() {
   return (
     <figure className="figure" aria-label="Diagram of an idealised free fall from 10 metres">
       <div className="figure__head">
-        <span>FIG. 01</span>
-        <span>FREE FALL · g = 9.81 m/s²</span>
+        <span>FIG. 01 · FREE FALL</span>
+        <span>g = 9.81 m/s²</span>
       </div>
       <div className="figure__body">
         <div className="figure__ruler" aria-hidden="true">
@@ -34,7 +34,29 @@ export function HeroFigure() {
           </div>
         </div>
       </div>
-      <figcaption>Idealised free fall, no air resistance.</figcaption>
+      <div className="figure__spark" aria-hidden="true">
+        <div className="figure__spark-head">
+          <span>velocity</span>
+          <span>v / m·s⁻¹</span>
+        </div>
+        <svg viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#3fe0cf" stopOpacity="0.3" />
+              <stop offset="1" stopColor="#3fe0cf" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0 42 L240 2 L240 44 L0 44 Z" fill="url(#spark-fill)" />
+          <path d="M0 42 L240 2" fill="none" stroke="#3fe0cf" strokeWidth="1.6" />
+          <circle cx="238" cy="2.5" r="2.6" fill="#3fe0cf" />
+        </svg>
+        <div className="figure__spark-labels">
+          <span>t = 0</span>
+          <span>velocity grows steadily</span>
+          <span>t = 1.43 s</span>
+        </div>
+      </div>
+      <figcaption>Idealised free fall from 10 m, no air resistance.</figcaption>
     </figure>
   );
 }

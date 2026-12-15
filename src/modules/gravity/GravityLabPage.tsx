@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { LabHeader, LabSectionNav } from '../../components/lab/LabChrome';
 import { SectionHeading } from '../../components/ui/Surfaces';
 import { scrollToId } from '../../lib/scroll';
 import { GuidedExperiments } from './experiments/GuidedExperiments';
@@ -10,7 +11,13 @@ const SECTION_LINKS = [
   { id: 'understand', label: 'Understand' },
   { id: 'simulator', label: 'Simulator' },
   { id: 'experiments', label: 'Experiments' },
-];
+] as const;
+
+const HEADER_FACTS = [
+  { label: 'Model', value: 'Ideal free fall' },
+  { label: 'Field', value: 'Uniform g' },
+  { label: 'Experiments', value: '03' },
+] as const;
 
 export function GravityLabPage() {
   const [config, setConfig] = useState<GravitySimConfig>(DEFAULT_CONFIG);
@@ -28,48 +35,19 @@ export function GravityLabPage() {
 
   return (
     <div className="lab">
-      <header className="lab-header">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="#/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span>Gravity Lab</span>
-          </nav>
-          <p className="eyebrow">
-            <span className="eyebrow__mark" aria-hidden="true" />
-            Module 01 · Mechanics
-          </p>
-          <h1 className="lab-header__title">Gravity Lab</h1>
-          <p className="lab-header__lead">
-            Gravity gives every object weight, and in free fall it gives every object the same
-            acceleration. Set the field, release two objects, and check the numbers against the
-            equations.
-          </p>
-          <ul className="lab-header__chips">
-            <li>Analytic kinematics</li>
-            <li>No air resistance</li>
-            <li>Measured in SI units</li>
-          </ul>
-        </div>
-      </header>
+      <LabHeader
+        module="01"
+        title="Gravity Lab"
+        lead="Gravity gives every object weight, and in free fall it gives every object the same acceleration. Set the field, release two objects, and check the numbers against the equations."
+        chips={['Analytic kinematics', 'No air resistance', 'Measured in SI units']}
+        facts={HEADER_FACTS}
+      />
 
-      <div className="lab-bar">
-        <div className="container lab-bar__inner">
-          <nav className="lab-nav" aria-label="Gravity Lab sections">
-            {SECTION_LINKS.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                className="lab-nav__link"
-                onClick={() => scrollToId(section.id)}
-              >
-                {section.label}
-              </button>
-            ))}
-          </nav>
-          <span className="lab-bar__meta">g = 9.81 m/s² on Earth</span>
-        </div>
-      </div>
+      <LabSectionNav
+        label="Gravity Lab sections"
+        sections={SECTION_LINKS}
+        meta="Ideal free fall · no air resistance"
+      />
 
       <section className="lab-section" id="understand" aria-labelledby="understand-title">
         <div className="container">
@@ -80,7 +58,29 @@ export function GravityLabPage() {
             id="understand-title"
             description="A short explanation of the force, the acceleration and the equations the simulator uses."
           />
-          <UnderstandingGravity />
+          <div className="concept-brief">
+            <div className="concept-brief__lead">
+              <span className="concept-brief__label">Key idea</span>
+              <p>
+                In ideal free fall, gravity gives every object the same acceleration{' '}
+                <strong>g</strong>. Mass changes weight, not falling time.
+              </p>
+            </div>
+            <div className="concept-brief__formulas" aria-label="Key equations">
+              <span>F = mg</span>
+              <span>v = u + gt</span>
+              <span>s = ut + ½gt²</span>
+            </div>
+          </div>
+          <details className="understand-disclosure">
+            <summary>
+              <span className="understand-disclosure__title">Read the full explanation</span>
+              <span className="understand-disclosure__meta">3 topics · 3 equation cards</span>
+            </summary>
+            <div className="understand-disclosure__body">
+              <UnderstandingGravity />
+            </div>
+          </details>
         </div>
       </section>
 

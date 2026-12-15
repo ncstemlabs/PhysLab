@@ -1,0 +1,192 @@
+/* ---------- Inertia track ---------- */
+
+.stage--inertia {
+  aspect-ratio: auto;
+  height: 400px;
+  min-height: 340px;
+  max-height: none;
+}
+
+.stage--inertia.is-compare {
+  height: 480px;
+}
+
+.vector-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-left: auto;
+}
+
+.vector-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.vector-legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.stage-foot--inertia {
+  align-items: center;
+}
+
+/* ---------- Quick scenarios ---------- */
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.018);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.scenario:hover {
+  border-color: rgba(91, 157, 255, 0.42);
+  background: rgba(91, 157, 255, 0.07);
+  transform: translateY(-1px);
+}
+
+.scenario strong {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.scenario span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.scenario:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---------- Motion state ---------- */
+
+.motion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.motion-pill::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.motion-pill--at-rest {
+  color: var(--text-dim);
+}
+
+.motion-pill--constant-velocity {
+  border-color: rgba(63, 224, 207, 0.3);
+  background: rgba(63, 224, 207, 0.07);
+  color: var(--cyan);
+}
+
+.motion-pill--accelerating {
+  border-color: rgba(110, 231, 168, 0.3);
+  background: rgba(110, 231, 168, 0.07);
+  color: var(--green);
+}
+
+.motion-pill--decelerating {
+  border-color: rgba(242, 180, 95, 0.3);
+  background: rgba(242, 180, 95, 0.07);
+  color: var(--amber);
+}
+
+.readouts__bar .motion-pill {
+  font-size: 9.5px;
+}
+
+.readout-card .motion-pill {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1080px) {
+  .stage--inertia {
+    height: 400px;
+  }
+
+  .stage--inertia.is-compare {
+    height: 480px;
+  }
+}
+
+@media (max-width: 720px) {
+  .stage--inertia {
+    height: 360px;
+    min-height: 330px;
+  }
+
+  .stage--inertia.is-compare {
+    height: 470px;
+  }
+
+  .vector-legend {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .stage--inertia {
+    height: 350px;
+  }
+
+  .scenario-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenario:last-child:nth-child(odd) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}

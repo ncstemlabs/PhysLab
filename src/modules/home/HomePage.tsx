@@ -27,6 +27,9 @@ export function HomePage() {
               <a className="btn btn--primary" href="#/gravity">
                 Open Gravity Lab <span aria-hidden="true">→</span>
               </a>
+              <a className="btn btn--secondary" href="#/inertia">
+                Open Inertia Lab <span aria-hidden="true">→</span>
+              </a>
               <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
                 Browse concepts
               </button>
@@ -37,8 +40,8 @@ export function HomePage() {
                 <dd>08</dd>
               </div>
               <div>
-                <dt>Live modules</dt>
-                <dd>01</dd>
+                <dt>Live labs</dt>
+                <dd>02</dd>
               </div>
               <div>
                 <dt>Rendering</dt>
@@ -72,7 +75,8 @@ export function HomePage() {
                 <span className="offer__index">02</span>
                 <h3>Simulate</h3>
                 <p>
-                  Live 2D experiments with adjustable gravity, geometry and initial conditions.
+                  Live 2D experiments with adjustable gravity, mass, friction and initial
+                  conditions.
                 </p>
               </li>
               <li>
@@ -91,7 +95,7 @@ export function HomePage() {
             index="01"
             eyebrow="Concept library"
             title="The physics that shapes our world."
-            description="Gravity is fully implemented. The remaining modules are in development and will open in later phases."
+            description="Gravity and Inertia are fully implemented. The remaining six modules are in development and will open in later phases."
           />
           <div className="concept-grid">
             {CONCEPTS.map((concept, index) => (
@@ -109,16 +113,21 @@ export function HomePage() {
         <div className="container">
           <div className="cta-band">
             <div className="cta-band__text">
-              <p className="eyebrow">Module 01 · Online</p>
-              <h2>Gravity, from formula to falling object.</h2>
+              <p className="eyebrow">Two labs online</p>
+              <h2>Gravity and inertia, from formula to motion.</h2>
               <p>
-                Set the gravitational acceleration, choose a planet, change mass and height, then
-                compare two objects side by side.
+                Release objects in different gravity fields, or push a cart along a track and watch
+                net force, mass and friction change its motion.
               </p>
             </div>
-            <a className="btn btn--primary" href="#/gravity">
-              Enter Gravity Lab <span aria-hidden="true">→</span>
-            </a>
+            <div className="cta-band__actions">
+              <a className="btn btn--primary" href="#/gravity">
+                Enter Gravity Lab <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn btn--secondary" href="#/inertia">
+                Enter Inertia Lab <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

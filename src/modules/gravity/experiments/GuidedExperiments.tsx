@@ -57,7 +57,7 @@ export function GuidedExperiments({ onLoad }: GuidedExperimentsProps) {
                   >
                     {action.label}
                   </Button>
-                  <span className="experiment__prediction">
+                  <span className="experiment__forecast">
                     Predicted ground time <strong>{prediction}</strong>
                   </span>
                 </div>

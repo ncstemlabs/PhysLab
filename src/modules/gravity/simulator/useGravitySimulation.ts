@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fallTime, sampleFall, speedAt, type FallSample } from '../../../physics/gravity';
+import {
+  fallTime,
+  sampleFall,
+  speedAt,
+  type FallConditions,
+  type FallSample,
+} from '../../../physics/gravity';
 import {
   activeBodies,
   conditionsFor,
@@ -15,6 +21,8 @@ export interface SimulatedBody {
   label: string;
   color: string;
   config: BodyConfig;
+  /** The exact conditions used to compute this body's motion. */
+  conditions: FallConditions;
   /** Analytic ground time in seconds (Infinity if it can never land). */
   fallTime: number;
   /** Speed at impact, used to scale the velocity vector. */
@@ -73,6 +81,7 @@ export function useGravitySimulation(config: GravitySimConfig): GravitySimulatio
       label: meta.label,
       color: meta.color,
       config: bodyConfig,
+      conditions,
       fallTime: duration,
       impactSpeed: Number.isFinite(duration) ? speedAt(duration, conditions) : 0,
       sample: sampleFall(time, conditions),

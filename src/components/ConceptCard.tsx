@@ -24,7 +24,11 @@ export function ConceptCard({ concept, index }: ConceptCardProps) {
         <p className="concept-card__tagline">{concept.tagline}</p>
         <p className="concept-card__description">{concept.description}</p>
         {concept.path ? (
-          <a className="concept-card__cta" href={`#${concept.path}`}>
+          <a
+            className="concept-card__cta"
+            href={`#${concept.path}`}
+            aria-label={`Open ${concept.name} Lab`}
+          >
             Open lab
             <span aria-hidden="true">→</span>
           </a>

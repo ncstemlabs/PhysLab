@@ -1,10 +1,27 @@
+import { useState } from 'react';
 import { ConceptCard } from '../../components/ConceptCard';
 import { SectionHeading } from '../../components/ui/Surfaces';
 import { CONCEPTS } from '../../data/concepts';
 import { scrollToId } from '../../lib/scroll';
 import { HeroFigure } from './HeroFigure';
 
+const FILTERS = [
+  { id: 'all', label: 'All concepts' },
+  { id: 'live', label: 'Live labs' },
+  { id: 'soon', label: 'Coming soon' },
+] as const;
+
+type FilterId = (typeof FILTERS)[number]['id'];
+
+function matchesFilter(id: FilterId, hasPath: boolean): boolean {
+  if (id === 'all') return true;
+  return id === 'live' ? hasPath : !hasPath;
+}
+
 export function HomePage() {
+  const [filter, setFilter] = useState<FilterId>('all');
+  const visibleConcepts = CONCEPTS.filter((concept) => matchesFilter(filter, Boolean(concept.path)));
+
   return (
     <>
       <section className="hero">
@@ -44,8 +61,8 @@ export function HomePage() {
                 <dd>02</dd>
               </div>
               <div>
-                <dt>Rendering</dt>
-                <dd>2D</dd>
+                <dt>Guided experiments</dt>
+                <dd>07</dd>
               </div>
             </dl>
           </div>
@@ -97,11 +114,37 @@ export function HomePage() {
             title="The physics that shapes our world."
             description="Gravity and Inertia are fully implemented. The remaining six modules are in development and will open in later phases."
           />
-          <div className="concept-grid">
-            {CONCEPTS.map((concept, index) => (
-              <ConceptCard key={concept.id} concept={concept} index={index} />
+          <div className="concept-filter" role="group" aria-label="Filter concepts">
+            {FILTERS.map((item) => {
+              const count = CONCEPTS.filter((concept) =>
+                matchesFilter(item.id, Boolean(concept.path)),
+              ).length;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`filter-chip${filter === item.id ? ' is-active' : ''}`}
+                  aria-pressed={filter === item.id}
+                  onClick={() => setFilter(item.id)}
+                >
+                  {item.label}
+                  <span className="filter-chip__count">{String(count).padStart(2, '0')}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="concept-grid" key={filter}>
+            {visibleConcepts.map((concept) => (
+              <ConceptCard
+                key={concept.id}
+                concept={concept}
+                index={CONCEPTS.indexOf(concept)}
+              />
             ))}
           </div>
+          {visibleConcepts.length === 0 ? (
+            <p className="concept-empty">No concepts match this filter yet.</p>
+          ) : null}
           <p className="concept-note">
             <span className="concept-note__mark" aria-hidden="true" />
             More modules arrive with the same structure: concept, simulator, experiments.

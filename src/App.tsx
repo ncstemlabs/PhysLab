@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Footer } from './components/layout/Footer';
 import { NavBar } from './components/layout/NavBar';
+import { ScrollProgress } from './components/layout/ScrollProgress';
 import { useRoute } from './lib/router';
 import { GravityLabPage } from './modules/gravity/GravityLabPage';
 import { HomePage } from './modules/home/HomePage';
@@ -15,6 +16,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <ScrollProgress />
       <button
         type="button"
         className="skip-link"
@@ -24,10 +26,12 @@ export default function App() {
       </button>
       <NavBar path={path} />
       <main id="main" className="main" tabIndex={-1}>
-        {path === '/' ? <HomePage /> : null}
-        {path === '/gravity' ? <GravityLabPage /> : null}
-        {path === '/inertia' ? <InertiaLabPage /> : null}
-        {path !== '/' && path !== '/gravity' && path !== '/inertia' ? <NotFound /> : null}
+        <div className="route" key={path}>
+          {path === '/' ? <HomePage /> : null}
+          {path === '/gravity' ? <GravityLabPage /> : null}
+          {path === '/inertia' ? <InertiaLabPage /> : null}
+          {path !== '/' && path !== '/gravity' && path !== '/inertia' ? <NotFound /> : null}
+        </div>
       </main>
       <Footer />
     </div>

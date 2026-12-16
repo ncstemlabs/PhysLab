@@ -1,5 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { MONO, hexAlpha } from '../../lib/canvas';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
+import { MONO, hexAlpha, roundedRect } from '../../lib/canvas';
 
 export interface GraphPoint {
   x: number;
@@ -46,6 +52,42 @@ export function LineGraph({
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 320, height: 150 });
+  const [hoverX, setHoverX] = useState<number | null>(null);
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const px = ((event.clientX - rect.left) / rect.width) * size.width;
+    const plotWidth = Math.max(size.width - PAD.left - PAD.right, 20);
+    const ratio = (px - PAD.left) / plotWidth;
+    if (ratio < -0.04 || ratio > 1.04) {
+      setHoverX(null);
+      return;
+    }
+    setHoverX(Math.min(Math.max(ratio, 0), 1) * Math.max(xMax, 1));
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLCanvasElement>) => {
+    const limit = Math.max(xMax, 1);
+    const step = limit * (event.shiftKey ? 0.01 : 0.05);
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      setHoverX((current) => {
+        const base = current ?? markerX ?? limit;
+        const next = base + (event.key === 'ArrowRight' ? step : -step);
+        return Math.min(Math.max(next, 0), limit);
+      });
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setHoverX(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setHoverX(limit);
+    } else if (event.key === 'Escape') {
+      setHoverX(null);
+    }
+  };
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -76,8 +118,9 @@ export function LineGraph({
       yLabel,
       emptyLabel,
       minY,
+      cursorX: hoverX ?? undefined,
     });
-  }, [series, xMax, markerX, xLabel, yLabel, emptyLabel, minY, size]);
+  }, [series, xMax, markerX, xLabel, yLabel, emptyLabel, minY, size, hoverX]);
 
   const latest = series
     .map((item) => {
@@ -100,7 +143,12 @@ export function LineGraph({
           ref={canvasRef}
           className="graph-canvas"
           role="img"
-          aria-label={`${title}. ${yLabel}. Latest values: ${latest}.`}
+          tabIndex={0}
+          aria-label={`${title}. ${yLabel}. Latest values: ${latest}. Use the left and right arrow keys to inspect earlier values.`}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => setHoverX(null)}
+          onKeyDown={handleKeyDown}
+          onBlur={() => setHoverX(null)}
         />
       </div>
     </figure>
@@ -115,6 +163,8 @@ interface DrawOptions {
   yLabel: string;
   emptyLabel: string;
   minY?: number;
+  /** Time under the hover cursor, in the same units as the x axis. */
+  cursorX?: number;
 }
 
 function drawGraph(
@@ -123,7 +173,7 @@ function drawGraph(
   height: number,
   options: DrawOptions,
 ): void {
-  const { series, xMax, markerX, xLabel, yLabel, emptyLabel, minY } = options;
+  const { series, xMax, markerX, xLabel, yLabel, emptyLabel, minY, cursorX } = options;
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = '#070d15';
   ctx.fillRect(0, 0, width, height);
@@ -302,6 +352,74 @@ function drawGraph(
       ctx.fillText(item.label, x + 16, y);
       x += 16 + ctx.measureText(item.label).width + 14;
     }
+  }
+
+  // Hover cursor: crosshair, marked points and a compact tooltip.
+  if (cursorX !== undefined && cursorX >= 0 && cursorX <= xLimit) {
+    const cursorPx = xToPx(cursorX);
+    const rows = series
+      .map((item) => ({ label: item.label, color: item.color, value: valueAt(item.points, cursorX) }))
+      .filter((row): row is { label: string; color: string; value: number } => row.value !== null);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 238, 247, 0.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(cursorPx) + 0.5, PAD.top);
+    ctx.lineTo(Math.round(cursorPx) + 0.5, PAD.top + plotHeight);
+    ctx.stroke();
+
+    for (const row of rows) {
+      ctx.beginPath();
+      ctx.arc(cursorPx, yToPx(row.value), 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = row.color;
+      ctx.fill();
+      ctx.strokeStyle = '#070d15';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    if (rows.length > 0) {
+      const header = `t = ${cursorX.toFixed(2)} s`;
+      const rowTexts = rows.map((row) => `${row.label}  ${row.value.toFixed(2)}`);
+      ctx.font = `600 9px ${MONO}`;
+      let contentWidth = ctx.measureText(header).width;
+      for (const text of rowTexts) contentWidth = Math.max(contentWidth, 18 + ctx.measureText(text).width);
+      const boxW = Math.ceil(contentWidth) + 16;
+      const boxH = 20 + rows.length * 13;
+      let boxX = cursorPx + 10;
+      if (boxX + boxW > PAD.left + plotWidth - 3) boxX = cursorPx - 10 - boxW;
+      boxX = Math.min(Math.max(boxX, PAD.left + 3), PAD.left + plotWidth - boxW - 3);
+      const boxY = Math.min(
+        PAD.top + (series.length > 1 ? 25 : 6),
+        PAD.top + plotHeight - boxH - 3,
+      );
+
+      roundedRect(ctx, boxX, boxY, boxW, boxH, 7);
+      ctx.fillStyle = 'rgba(10, 18, 29, 0.96)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 180, 214, 0.34)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 9px ${MONO}`;
+      ctx.fillStyle = 'rgba(176, 194, 214, 0.95)';
+      ctx.fillText(header, boxX + 8, boxY + 12);
+
+      ctx.font = `500 9px ${MONO}`;
+      rows.forEach((row, index) => {
+        const y = boxY + 25 + index * 13;
+        ctx.beginPath();
+        ctx.arc(boxX + 11, y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = row.color;
+        ctx.fill();
+        ctx.fillStyle = 'rgba(233, 239, 248, 0.96)';
+        ctx.fillText(rowTexts[index], boxX + 18, y);
+      });
+    }
+    ctx.restore();
   }
 }
 

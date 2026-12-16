@@ -6,6 +6,9 @@ interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'ghost';
   ariaLabel?: string;
   disabled?: boolean;
+  title?: string;
+  /** Keyboard shortcut in aria-keyshortcuts syntax, for example "Space" or "R". */
+  keyshortcuts?: string;
 }
 
 export function Button({
@@ -14,6 +17,8 @@ export function Button({
   variant = 'secondary',
   ariaLabel,
   disabled = false,
+  title,
+  keyshortcuts,
 }: ButtonProps) {
   return (
     <button
@@ -22,6 +27,8 @@ export function Button({
       onClick={onClick}
       aria-label={ariaLabel}
       disabled={disabled}
+      title={title}
+      aria-keyshortcuts={keyshortcuts}
     >
       {children}
     </button>

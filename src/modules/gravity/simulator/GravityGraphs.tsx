@@ -28,7 +28,7 @@ export function GravityGraphs({ bodies, time, endTime }: GravityGraphsProps) {
       <header className="graph-panel__head">
         <div>
           <h3>Live graphs</h3>
-          <p>Analytic curves from the same equations that drive the fall.</p>
+          <p>Analytic curves from the same equations that drive the fall. Hover or focus a graph, then use ← → to inspect values.</p>
         </div>
         <span className="graph-panel__badge">Analytic</span>
       </header>

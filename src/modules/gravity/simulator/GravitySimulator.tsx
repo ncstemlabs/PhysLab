@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Button, SegmentedControl } from '../../../components/ui/Controls';
 import { formatNumber } from '../../../lib/format';
+import { useSimulatorKeys } from '../../../lib/useSimulatorKeys';
 import { SIM_SPEEDS, type GravitySimConfig, type SimSpeed } from './config';
 import { GravityGraphs } from './GravityGraphs';
 import { Readouts } from './Readouts';
@@ -26,14 +27,24 @@ export function GravitySimulator({ config, onChange, resetSignal }: GravitySimul
   const sim = useGravitySimulation(config);
   const running = sim.status === 'running';
   const reset = sim.reset;
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (resetSignal === 0) return;
     reset();
   }, [resetSignal, reset]);
 
+  useSimulatorKeys({
+    onToggle: running ? sim.pause : sim.play,
+    onReset: sim.reset,
+    isActive: () => {
+      const rect = rootRef.current?.getBoundingClientRect();
+      return rect ? rect.bottom > 0 && rect.top < window.innerHeight : false;
+    },
+  });
+
   return (
-    <div className="sim">
+    <div className="sim" ref={rootRef}>
       <div className="sim__stage">
         <div className="stage-head">
           <div className="stage-head__title">
@@ -55,7 +66,7 @@ export function GravitySimulator({ config, onChange, resetSignal }: GravitySimul
               </span>
             ))}
           </div>
-          <span className="stage-foot__meta">Ideal free fall · 2D canvas</span>
+          <span className="stage-foot__meta">Ideal free fall · dots every 0.2 s</span>
         </div>
       </div>
 
@@ -65,11 +76,15 @@ export function GravitySimulator({ config, onChange, resetSignal }: GravitySimul
             variant="primary"
             onClick={running ? sim.pause : sim.play}
             ariaLabel={running ? 'Pause simulation' : 'Play simulation'}
+            title={`${running ? 'Pause' : sim.status === 'landed' ? 'Run again' : 'Play'} (Space)`}
+            keyshortcuts="Space"
           >
             <span aria-hidden="true">{running ? '❚❚' : '▶'}</span>
             {running ? 'Pause' : sim.status === 'landed' ? 'Run again' : 'Play'}
           </Button>
-          <Button onClick={sim.reset}>Reset</Button>
+          <Button onClick={sim.reset} title="Reset (R)" keyshortcuts="R">
+            Reset
+          </Button>
           <Button onClick={sim.restart}>Restart</Button>
         </div>
         <div className="transport__speed">
@@ -79,6 +94,14 @@ export function GravitySimulator({ config, onChange, resetSignal }: GravitySimul
             value={sim.speed}
             onChange={sim.setSpeed}
           />
+        </div>
+        <div className="transport__hints" aria-hidden="true">
+          <span>
+            <kbd>Space</kbd> Play / pause
+          </span>
+          <span>
+            <kbd>R</kbd> Reset
+          </span>
         </div>
         <p className="sr-only" role="status">
           {STATUS_LABEL[sim.status]}.

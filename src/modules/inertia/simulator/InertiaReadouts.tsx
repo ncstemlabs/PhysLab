@@ -1,4 +1,5 @@
-import { formatNumber } from '../../../lib/format';
+import { CalcStrip, type CalcLine } from '../../../components/ui/CalcStrip';
+import { addendFixed, formatNumber, signedFixed } from '../../../lib/format';
 import type { MotionState } from '../../../physics/inertia';
 import type { InertiaSimulation, SimulatedCart } from './useInertiaSimulation';
 
@@ -24,6 +25,45 @@ function Arrow({ value }: { value: number }) {
   );
 }
 
+/** ΣF = F + f and a = ΣF/m with the live numbers filled in. */
+function equationLine(cart: SimulatedCart, showLabel: boolean): CalcLine {
+  const { forces } = cart;
+  return {
+    key: cart.id,
+    label: showLabel ? cart.label : undefined,
+    color: cart.color,
+    content: (
+      <>
+        <span className="calc-sym calc-sym--net">ΣF</span>
+        <span className="calc-op">=</span>
+        <span className="calc-sym calc-sym--force">F</span>
+        <span className="calc-op">+</span>
+        <span className="calc-sym calc-sym--friction">f</span>
+        <span className="calc-op">=</span>
+        <span className="calc-num">{signedFixed(forces.appliedForce)}</span>
+        <span className="calc-op">+</span>
+        <span className="calc-num">{addendFixed(forces.frictionForce)}</span>
+        <span className="calc-op">≈</span>
+        <strong className="calc-num calc-result">{signedFixed(forces.netForce)} N</strong>
+        <span className="calc-sep" aria-hidden="true" />
+        <span className="calc-sym calc-sym--accel">a</span>
+        <span className="calc-op">=</span>
+        <span className="calc-sym calc-sym--net">ΣF</span>
+        <span className="calc-op">/</span>
+        <span className="calc-sym">m</span>
+        <span className="calc-op">=</span>
+        <span className="calc-num">{signedFixed(forces.netForce)}</span>
+        <span className="calc-op">/</span>
+        <span className="calc-num">{cart.mass.toFixed(2)}</span>
+        <span className="calc-op">≈</span>
+        <strong className="calc-num calc-result">{signedFixed(forces.acceleration)} m/s²</strong>
+      </>
+    ),
+  };
+}
+
+const CALC_HINT = 'Right is positive · rounded to 2 decimals';
+
 export function InertiaReadouts({ sim }: { sim: InertiaSimulation }) {
   const primary = sim.carts[0];
   if (!primary) return null;
@@ -43,6 +83,7 @@ export function InertiaReadouts({ sim }: { sim: InertiaSimulation }) {
             <CartCard key={cart.id} cart={cart} />
           ))}
         </div>
+        <CalcStrip hint={CALC_HINT} lines={sim.carts.map((cart) => equationLine(cart, true))} />
       </div>
     );
   }
@@ -82,6 +123,7 @@ export function InertiaReadouts({ sim }: { sim: InertiaSimulation }) {
         arrow={forces.frictionForce}
       />
       <Stat label="Mass" value={formatNumber(primary.mass, 1)} unit="kg" />
+      <CalcStrip hint={CALC_HINT} lines={[equationLine(primary, false)]} />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { scrollToTop } from '../../lib/scroll';
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -16,6 +18,9 @@ export function Footer() {
           <a href="#/">Home</a>
           <a href="#/gravity">Gravity Lab</a>
           <a href="#/inertia">Inertia Lab</a>
+          <button type="button" className="footer__top" onClick={scrollToTop}>
+            Back to top <span aria-hidden="true">↑</span>
+          </button>
         </nav>
       </div>
     </footer>

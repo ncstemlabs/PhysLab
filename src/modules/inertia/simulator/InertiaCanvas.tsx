@@ -45,6 +45,7 @@ export function InertiaCanvas({ carts, comparison }: InertiaCanvasProps) {
         frictionForce: cart.forces.frictionForce,
         netForce: cart.forces.netForce,
         motion: cart.motion,
+        trail: cart.trail,
       })),
     });
   }, [carts, size]);
@@ -55,7 +56,7 @@ export function InertiaCanvas({ carts, comparison }: InertiaCanvasProps) {
         ref={canvasRef}
         className="stage__canvas"
         role="img"
-        aria-label="Inertia simulation canvas. Carts move along a horizontal track. The current measurements are listed below the simulation."
+        aria-label="Inertia simulation canvas. Carts move along a horizontal track, and strobe pins mark each cart's position every 0.5 seconds. The current measurements are listed below the simulation."
       />
     </div>
   );

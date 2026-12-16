@@ -14,3 +14,9 @@ export function scrollToId(id: string, attempts = 12): void {
     requestAnimationFrame(() => scrollToId(id, attempts - 1));
   }
 }
+
+/** Return to the top of the page, respecting the reduced-motion preference. */
+export function scrollToTop(): void {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+}

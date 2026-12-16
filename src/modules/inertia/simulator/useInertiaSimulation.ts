@@ -29,6 +29,13 @@ export interface InertiaSample {
   a: number;
 }
 
+export interface TrailMark {
+  /** Simulated time of the mark, in seconds. */
+  t: number;
+  /** Position along the track when the mark was recorded, in metres. */
+  x: number;
+}
+
 export interface SimulatedCart {
   id: CartId;
   label: string;
@@ -38,6 +45,8 @@ export interface SimulatedCart {
   forces: InertiaForces;
   motion: MotionState;
   history: readonly InertiaSample[];
+  /** Positions recorded every 0.5 s, drawn as strobe pins on the track. */
+  trail: readonly TrailMark[];
 }
 
 export interface InertiaSimulation {
@@ -64,6 +73,7 @@ const FIXED_STEP = 1 / 240;
 const SAMPLE_INTERVAL = 0.05;
 const MAX_SAMPLES = 4000;
 const STEP_SIZE = 0.1;
+const TRAIL_INTERVAL = 0.5;
 
 function initialFrame(config: InertiaSimConfig): Frame {
   const state: InertiaState = {
@@ -98,6 +108,8 @@ export function useInertiaSimulation(config: InertiaSimConfig): InertiaSimulatio
 
   const historyRef = useRef<Record<CartId, InertiaSample[]>>({ A: [], B: [] });
   const lastSampleRef = useRef(0);
+  const trailRef = useRef<Record<CartId, TrailMark[]>>({ A: [], B: [] });
+  const trailBucketRef = useRef(0);
 
   const recordSamples = useCallback((next: Frame, cfg: InertiaSimConfig) => {
     if (next.time - lastSampleRef.current < SAMPLE_INTERVAL) return;
@@ -107,6 +119,22 @@ export function useInertiaSimulation(config: InertiaSimConfig): InertiaSimulatio
       const list = historyRef.current[id];
       list.push(sampleOf(id === 'A' ? next.A : next.B, cfg, id));
       if (list.length > MAX_SAMPLES) list.splice(0, list.length - MAX_SAMPLES);
+    }
+
+    // One strobe mark per 0.5 s of simulated time, interpolated to the exact
+    // mark time so the spacing between pins shows the real acceleration.
+    const bucket = Math.floor((next.time + 1e-6) / TRAIL_INTERVAL);
+    if (bucket > trailBucketRef.current) {
+      trailBucketRef.current = bucket;
+      const markTime = bucket * TRAIL_INTERVAL;
+      for (const id of ids) {
+        const list = historyRef.current[id];
+        const latest = list[list.length - 1];
+        const previous = list[list.length - 2] ?? latest;
+        const span = latest.t - previous.t;
+        const ratio = span > 0 ? Math.min(Math.max((markTime - previous.t) / span, 0), 1) : 0;
+        trailRef.current[id].push({ t: markTime, x: previous.x + (latest.x - previous.x) * ratio });
+      }
     }
   }, []);
 
@@ -119,6 +147,8 @@ export function useInertiaSimulation(config: InertiaSimConfig): InertiaSimulatio
       A: [sampleOf(next.A, cfg, 'A')],
       B: [sampleOf(next.B, cfg, 'B')],
     };
+    trailRef.current = { A: [], B: [] };
+    trailBucketRef.current = 0;
     lastSampleRef.current = 0;
     setStatus('ready');
   }, []);
@@ -228,6 +258,7 @@ export function useInertiaSimulation(config: InertiaSimConfig): InertiaSimulatio
       forces: forcesAt(state, params),
       motion: motionState(state, params),
       history: historyRef.current[meta.id],
+      trail: trailRef.current[meta.id],
     };
   });
 

@@ -1,6 +1,55 @@
-import { formatNumber } from '../../../lib/format';
+import { CalcStrip, type CalcLine } from '../../../components/ui/CalcStrip';
+import { formatNumber, signedFixed } from '../../../lib/format';
 import { weight } from '../../../physics/gravity';
-import type { GravitySimulation } from './useGravitySimulation';
+import type { GravitySimulation, SimulatedBody } from './useGravitySimulation';
+
+/** F = m·g and v = u + g·t with the live numbers filled in. */
+function equationLine(body: SimulatedBody, gravity: number, showLabel: boolean): CalcLine {
+  const mass = body.config.mass;
+  const initial = signedFixed(body.conditions.initialVelocity);
+  const time = body.sample.time;
+  const speed = body.sample.speed;
+  return {
+    key: body.id,
+    label: showLabel ? body.label : undefined,
+    color: body.color,
+    content: (
+      <>
+        <span className="calc-sym calc-sym--force">F</span>
+        <span className="calc-op">=</span>
+        <span className="calc-sym">m</span>
+        <span className="calc-op">·</span>
+        <span className="calc-sym calc-sym--field">g</span>
+        <span className="calc-op">=</span>
+        <span className="calc-num">{mass.toFixed(2)}</span>
+        <span className="calc-op">×</span>
+        <span className="calc-num">{gravity.toFixed(2)}</span>
+        <span className="calc-op">=</span>
+        <strong className="calc-num calc-result">
+          {weight(mass, gravity).toFixed(2)} N
+        </strong>
+        <span className="calc-sep" aria-hidden="true" />
+        <span className="calc-sym calc-sym--vel">v</span>
+        <span className="calc-op">=</span>
+        <span className="calc-sym">u</span>
+        <span className="calc-op">+</span>
+        <span className="calc-sym calc-sym--field">g</span>
+        <span className="calc-op">·</span>
+        <span className="calc-sym">t</span>
+        <span className="calc-op">=</span>
+        <span className="calc-num">{initial}</span>
+        <span className="calc-op">+</span>
+        <span className="calc-num">{gravity.toFixed(2)}</span>
+        <span className="calc-op">×</span>
+        <span className="calc-num">{time.toFixed(2)}</span>
+        <span className="calc-op">≈</span>
+        <strong className="calc-num calc-result">{speed.toFixed(2)} m/s</strong>
+      </>
+    ),
+  };
+}
+
+const CALC_HINT = 'Downward is positive · rounded to 2 decimals';
 
 interface ReadoutsProps {
   sim: GravitySimulation;
@@ -64,6 +113,7 @@ export function Readouts({ sim, gravity, comparison }: ReadoutsProps) {
             </div>
           ))}
         </div>
+        <CalcStrip hint={CALC_HINT} lines={sim.bodies.map((body) => equationLine(body, gravity, true))} />
       </div>
     );
   }
@@ -86,6 +136,7 @@ export function Readouts({ sim, gravity, comparison }: ReadoutsProps) {
         <span aria-hidden="true"> · </span>
         <span className="readouts__note-muted">ideal free fall, no air resistance</span>
       </p>
+      <CalcStrip hint={CALC_HINT} lines={[equationLine(primary, gravity, false)]} />
     </div>
   );
 }

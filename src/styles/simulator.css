@@ -91,6 +91,14 @@
   background: #070c13;
 }
 
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+}
+
 .stage__canvas {
   width: 100%;
   height: 100%;
@@ -193,6 +201,26 @@
   gap: 5px;
 }
 
+.transport__hints {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft, rgba(148, 180, 214, 0.08));
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--text-dim);
+}
+
+.transport__hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* ---------- Readouts ---------- */
 
 .readouts {
@@ -211,6 +239,11 @@
   border-radius: 12px;
   background: linear-gradient(180deg, rgba(13, 22, 35, 0.86), rgba(9, 15, 24, 0.92));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 0.18s ease;
+}
+
+.readout:hover {
+  border-color: var(--line-strong);
 }
 
 .readout__label {
@@ -228,6 +261,7 @@
   font-family: var(--font-mono);
   font-size: 1.24rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   line-height: 1.2;
 }
@@ -362,12 +396,167 @@
 .readout-card__rows dd {
   font-family: var(--font-mono);
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .readout-card__rows dd span {
   font-size: 0.64rem;
   color: var(--text-dim);
+}
+
+/* ---------- Live substitution ---------- */
+
+.calc-strip {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(11, 19, 30, 0.9), rgba(6, 11, 18, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.calc-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.014);
+}
+
+.calc-strip__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.calc-strip__title::before {
+  content: '=';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(63, 224, 207, 0.35);
+  border-radius: 4px;
+  background: rgba(63, 224, 207, 0.08);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.calc-strip__hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+
+.calc-strip__lines {
+  display: grid;
+}
+
+.calc-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 10px 13px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.calc-line + .calc-line {
+  border-top: 1px solid var(--line-soft, rgba(148, 180, 214, 0.08));
+}
+
+.calc-line__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--line-color, var(--accent));
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.calc-line__label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-color, var(--accent));
+}
+
+.calc-line__math {
+  display: inline-flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.34em;
+  min-width: 0;
+}
+
+.calc-op {
+  color: var(--text-dim);
+}
+
+.calc-sym {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.calc-sym--force {
+  color: var(--amber);
+}
+
+.calc-sym--friction {
+  color: var(--red);
+}
+
+.calc-sym--net {
+  color: var(--green);
+}
+
+.calc-sym--accel,
+.calc-sym--field {
+  color: var(--accent-bright);
+}
+
+.calc-sym--vel {
+  color: var(--cyan);
+}
+
+.calc-num {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-result {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.calc-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 14px;
+  margin: 2px 5px;
+  background: var(--line-strong);
 }
 
 /* ---------- Controls ---------- */
@@ -812,6 +1001,10 @@
 
   .transport__speed {
     flex: 1 1 auto;
+  }
+
+  .transport__hints {
+    display: none;
   }
 
   .stage-foot__meta {

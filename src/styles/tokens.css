@@ -6,6 +6,7 @@
   --panel-raised: #0d1623;
 
   --line: rgba(148, 180, 214, 0.13);
+  --line-soft: rgba(148, 180, 214, 0.08);
   --line-strong: rgba(148, 180, 214, 0.24);
 
   --text: #e9eff8;
@@ -13,6 +14,7 @@
   --text-dim: #6c7f95;
 
   --accent: #5b9dff;
+  --accent-bright: #8bbcff;
   --accent-soft: rgba(91, 157, 255, 0.12);
   --accent-strong: #2f6fe4;
   --cyan: #3fe0cf;

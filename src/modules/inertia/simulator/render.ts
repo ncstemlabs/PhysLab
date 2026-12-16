@@ -28,6 +28,7 @@ export interface RenderCart {
   frictionForce: number;
   netForce: number;
   motion: MotionState;
+  trail: readonly { t: number; x: number }[];
 }
 
 export interface InertiaScene {
@@ -117,6 +118,7 @@ function drawLane(
   drawTrack(ctx, left, plotWidth, trackY, laneTop + laneHeight);
   drawStartLine(ctx, left, plotWidth, rulerY, trackY, toX(0));
   drawDistanceTrail(ctx, left, trackY, toX(0), cartX, cart.color);
+  drawStrobePins(ctx, left, plotWidth, trackY, cart.trail, toX, cart.color);
   drawCart(ctx, cartX, trackY, cart);
   drawVectors(ctx, cartX, trackY, cart);
 }
@@ -156,8 +158,9 @@ function drawLaneHeader(
 
   // Net force pill.
   const net = cart.netForce;
+  // hexAlpha expects a hex colour, so the neutral state uses its own hex value.
   const netColor =
-    Math.abs(net) < 0.05 ? PALETTE.dim : net > 0 ? PALETTE.net : PALETTE.friction;
+    Math.abs(net) < 0.05 ? '#7c92aa' : net > 0 ? PALETTE.net : PALETTE.friction;
   const netText = `ΣF ${net > 0.05 ? '+' : ''}${net.toFixed(1)} N`;
   ctx.font = `600 9px ${MONO}`;
   const textWidth = ctx.measureText(netText).width;
@@ -229,7 +232,7 @@ function drawRuler(
   ctx.font = `600 9px ${MONO}`;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText('POSITION / m', left + plotWidth, rulerY - 24);
+  ctx.fillText('POSITION / m  ·  STROBE 0.5 s', left + plotWidth, rulerY - 24);
   ctx.restore();
 }
 
@@ -298,6 +301,36 @@ function drawDistanceTrail(
   ctx.moveTo(Math.max(startX, left), trackY + 5);
   ctx.lineTo(cartX, trackY + 5);
   ctx.stroke();
+  ctx.restore();
+}
+
+function drawStrobePins(
+  ctx: CanvasRenderingContext2D,
+  left: number,
+  plotWidth: number,
+  trackY: number,
+  trail: readonly { t: number; x: number }[],
+  toX: (metres: number) => number,
+  color: string,
+): void {
+  if (trail.length === 0) return;
+  ctx.save();
+  for (let index = 0; index < trail.length; index += 1) {
+    const x = toX(trail[index].x);
+    if (x < left + 2 || x > left + plotWidth - 2) continue;
+    const recent = index === trail.length - 1;
+    const alpha = recent ? 0.72 : 0.34;
+    ctx.strokeStyle = hexAlpha(color, alpha);
+    ctx.fillStyle = hexAlpha(color, alpha);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x) + 0.5, trackY - 8);
+    ctx.lineTo(Math.round(x) + 0.5, trackY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, trackY - 9, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.restore();
 }
 

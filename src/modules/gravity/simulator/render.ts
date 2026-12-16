@@ -1,4 +1,5 @@
 import { MONO, hexAlpha, niceStep } from '../../../lib/canvas';
+import { heightAt, type FallConditions } from '../../../physics/gravity';
 import type { ObjectShape } from './config';
 
 const PALETTE = {
@@ -13,6 +14,7 @@ const PALETTE = {
 };
 
 const LABEL_GAP = 13;
+const TRAIL_STEP = 0.2;
 
 export interface RenderBody {
   id: 'A' | 'B';
@@ -23,6 +25,10 @@ export interface RenderBody {
   impactSpeed: number;
   landed: boolean;
   fallTime: number;
+  /** Simulated time used for this frame, in seconds. */
+  time: number;
+  /** Exact conditions of the fall, used to place the trail dots analytically. */
+  conditions: FallConditions;
 }
 
 export interface RenderScene {
@@ -200,6 +206,23 @@ function drawBodies(ctx: CanvasRenderingContext2D, layout: Layout, scene: Render
     const y = heightToY(layout, body.height);
     const radius = Math.max(8, Math.min(13, layout.plotHeight * 0.032));
     const size = radius * 2;
+
+    // Strobe trail: analytic positions every 0.2 s, so the spacing shows acceleration.
+    if (body.time > 0) {
+      ctx.save();
+      const trailX = x - 16;
+      const count = Math.floor((body.time + 1e-6) / TRAIL_STEP);
+      for (let k = 1; k <= count; k += 1) {
+        const t = k * TRAIL_STEP;
+        const ty = heightToY(layout, heightAt(t, body.conditions));
+        const second = k % 5 === 0;
+        ctx.beginPath();
+        ctx.arc(trailX, ty, second ? 2.6 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = hexAlpha(body.color, second ? 0.75 : 0.38);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
 
     // Drop path from the current position up to the release height.
     ctx.save();

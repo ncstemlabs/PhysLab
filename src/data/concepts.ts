@@ -14,6 +14,8 @@ export interface Concept {
   name: string;
   tagline: string;
   description: string;
+  /** Accent colour used by the concept card and its glyph. */
+  accent: string;
   /** Route of the module. A missing path means the module is not available. */
   path?: string;
 }
@@ -26,6 +28,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Weight and free fall',
     description:
       'See how gravity sets objects in motion, why mass changes weight but not falling speed, and how height and gravity decide the fall time.',
+    accent: '#3fe0cf',
     path: '/gravity',
   },
   {
@@ -35,6 +38,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: "Newton's first law",
     description:
       'Objects keep doing what they are already doing until a net force acts on them. Explore mass as a measure of resistance to change.',
+    accent: '#7aa7ff',
     path: '/inertia',
   },
   {
@@ -44,6 +48,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Position, velocity, acceleration',
     description:
       'Read motion graphs, separate velocity from acceleration, and connect slope and area to the physical quantities they describe.',
+    accent: '#f2b45f',
   },
   {
     id: 'projectile',
@@ -52,6 +57,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Two independent axes',
     description:
       'Launch an object at an angle and see how horizontal motion stays constant while gravity shapes the vertical motion into a parabola.',
+    accent: '#b58cff',
   },
   {
     id: 'collisions',
@@ -60,6 +66,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Momentum and impulse',
     description:
       'Compare elastic and inelastic impacts, then track momentum and kinetic energy before and after two objects meet.',
+    accent: '#ff8b9e',
   },
   {
     id: 'friction',
@@ -68,6 +75,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Forces between surfaces',
     description:
       'Measure how normal force, surface pair and static versus kinetic friction change the resistance to sliding.',
+    accent: '#ff9f6e',
   },
   {
     id: 'circular',
@@ -76,6 +84,7 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Centripetal acceleration',
     description:
       'Keep an object on a circle and watch velocity turn while its speed stays constant. Relate force, radius and period.',
+    accent: '#4cc9f0',
   },
   {
     id: 'energy',
@@ -84,5 +93,6 @@ export const CONCEPTS: readonly Concept[] = [
     tagline: 'Conservation and transfer',
     description:
       'Follow potential energy as it becomes kinetic energy, and measure how much energy leaves the system through friction.',
+    accent: '#8ee08a',
   },
 ];

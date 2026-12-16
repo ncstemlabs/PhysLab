@@ -20,7 +20,7 @@ export function MotionGraphs({ carts, time }: MotionGraphsProps) {
       <header className="graph-panel__head">
         <div>
           <h3>Live graphs</h3>
-          <p>Every line comes from the simulation samples.</p>
+          <p>Every line comes from the simulation samples. Hover or focus a graph, then use ← → to inspect values.</p>
         </div>
         <span className="graph-panel__badge">Recorded live</span>
       </header>

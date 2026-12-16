@@ -44,6 +44,8 @@ export function SimulationCanvas({ bodies, shape }: SimulationCanvasProps) {
         impactSpeed: body.impactSpeed,
         landed: body.sample.landed,
         fallTime: body.fallTime,
+        time: body.sample.time,
+        conditions: body.conditions,
       })),
       shape,
     });
@@ -55,7 +57,7 @@ export function SimulationCanvas({ bodies, shape }: SimulationCanvasProps) {
         ref={canvasRef}
         className="stage__canvas"
         role="img"
-        aria-label="Free-fall simulation canvas. The current measurements are listed below the simulation."
+        aria-label="Free-fall simulation canvas. Objects fall beside a height ruler, and trail dots mark each object's position every 0.2 seconds. The current measurements are listed below the simulation."
       />
     </div>
   );

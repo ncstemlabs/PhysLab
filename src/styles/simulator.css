@@ -537,6 +537,10 @@
   color: var(--accent-bright);
 }
 
+.calc-sym--angle {
+  color: var(--amber);
+}
+
 .calc-sym--vel {
   color: var(--cyan);
 }
@@ -732,6 +736,52 @@
   margin-left: 3px;
   font-size: 0.64rem;
   color: var(--text-dim);
+}
+
+.control__number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  flex: none;
+}
+
+.control__input {
+  width: 64px;
+  padding: 3px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: rgba(4, 8, 13, 0.65);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.control__input::-webkit-outer-spin-button,
+.control__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.control__input:hover {
+  border-color: rgba(91, 157, 255, 0.45);
+}
+
+.control__input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(91, 157, 255, 0.2);
+}
+
+.control__input.is-clamped {
+  border-color: rgba(242, 180, 95, 0.65);
+  color: var(--amber);
 }
 
 .control__hint {

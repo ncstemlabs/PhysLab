@@ -58,6 +58,7 @@ export const CONCEPTS: readonly Concept[] = [
     description:
       'Launch an object at an angle and see how horizontal motion stays constant while gravity shapes the vertical motion into a parabola.',
     accent: '#b58cff',
+    path: '/projectile',
   },
   {
     id: 'collisions',

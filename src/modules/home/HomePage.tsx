@@ -47,6 +47,9 @@ export function HomePage() {
               <a className="btn btn--secondary" href="#/inertia">
                 Open Inertia Lab <span aria-hidden="true">→</span>
               </a>
+              <a className="btn btn--secondary" href="#/projectile">
+                Open Projectile Lab <span aria-hidden="true">→</span>
+              </a>
               <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
                 Browse concepts
               </button>
@@ -58,11 +61,11 @@ export function HomePage() {
               </div>
               <div>
                 <dt>Live labs</dt>
-                <dd>02</dd>
+                <dd>03</dd>
               </div>
               <div>
                 <dt>Guided experiments</dt>
-                <dd>07</dd>
+                <dd>12</dd>
               </div>
             </dl>
           </div>
@@ -92,8 +95,8 @@ export function HomePage() {
                 <span className="offer__index">02</span>
                 <h3>Simulate</h3>
                 <p>
-                  Live 2D experiments with adjustable gravity, mass, friction and initial
-                  conditions.
+                  Live 2D experiments with adjustable gravity, mass, friction, launch angle, air
+                  resistance and initial conditions.
                 </p>
               </li>
               <li>
@@ -112,7 +115,7 @@ export function HomePage() {
             index="01"
             eyebrow="Concept library"
             title="The physics that shapes our world."
-            description="Gravity and Inertia are fully implemented. The remaining six modules are in development and will open in later phases."
+            description="Gravity, Inertia and Projectile Motion are fully implemented. The remaining five modules are in development and will open in later phases."
           />
           <div className="concept-filter" role="group" aria-label="Filter concepts">
             {FILTERS.map((item) => {
@@ -156,11 +159,11 @@ export function HomePage() {
         <div className="container">
           <div className="cta-band">
             <div className="cta-band__text">
-              <p className="eyebrow">Two labs online</p>
-              <h2>Gravity and inertia, from formula to motion.</h2>
+              <p className="eyebrow">Three labs online</p>
+              <h2>Gravity, inertia and projectiles, from formula to motion.</h2>
               <p>
-                Release objects in different gravity fields, or push a cart along a track and watch
-                net force, mass and friction change its motion.
+                Release objects in different gravity fields, push a cart along a track, or launch a
+                projectile at any angle and watch the two axes combine into a parabola.
               </p>
             </div>
             <div className="cta-band__actions">
@@ -169,6 +172,9 @@ export function HomePage() {
               </a>
               <a className="btn btn--secondary" href="#/inertia">
                 Enter Inertia Lab <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn btn--secondary" href="#/projectile">
+                Enter Projectile Lab <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

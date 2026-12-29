@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 interface ButtonProps {
   children: ReactNode;
@@ -46,6 +46,8 @@ interface SliderProps {
   digits?: number;
   hint?: string;
   tip?: string;
+  /** Show an editable number field next to the slider. */
+  numberInput?: boolean;
   onChange: (value: number) => void;
 }
 
@@ -60,6 +62,7 @@ export function Slider({
   digits = 2,
   hint,
   tip,
+  numberInput = false,
   onChange,
 }: SliderProps) {
   const percent = ((value - min) / (max - min)) * 100;
@@ -75,10 +78,24 @@ export function Slider({
           </label>
           {tip ? <InfoTip text={tip} /> : null}
         </span>
-        <span className="control__value">
-          {value.toFixed(digits)}
-          <span className="control__unit">{unit}</span>
-        </span>
+        {numberInput ? (
+          <NumberInput
+            id={`${id}-value`}
+            label={label}
+            value={value}
+            min={min}
+            max={max}
+            step={step}
+            unit={unit}
+            digits={digits}
+            onChange={onChange}
+          />
+        ) : (
+          <span className="control__value">
+            {value.toFixed(digits)}
+            <span className="control__unit">{unit}</span>
+          </span>
+        )}
       </div>
       <input
         id={id}
@@ -98,6 +115,77 @@ export function Slider({
         </p>
       ) : null}
     </div>
+  );
+}
+
+interface NumberInputProps {
+  id: string;
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  unit: string;
+  digits?: number;
+  onChange: (value: number) => void;
+}
+
+/**
+ * Compact numeric field paired with a slider. Typing is kept as a local draft
+ * so incomplete values are allowed; valid numbers apply at once and clamp to
+ * the slider range, and the field snaps back to the formatted value on blur.
+ */
+export function NumberInput({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step,
+  unit,
+  digits = 2,
+  onChange,
+}: NumberInputProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const parsed = draft === null || draft.trim() === '' ? null : Number(draft);
+  const clamped =
+    parsed !== null && Number.isFinite(parsed) && (parsed < min || parsed > max);
+
+  const commit = (raw: string) => {
+    if (raw.trim() === '') return;
+    const next = Number(raw);
+    if (!Number.isFinite(next)) return;
+    onChange(Math.min(Math.max(next, min), max));
+  };
+
+  return (
+    <span className="control__number">
+      <input
+        id={id}
+        className={`control__input${clamped ? ' is-clamped' : ''}`}
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        step={step}
+        value={draft ?? value.toFixed(digits)}
+        aria-label={`${label} value`}
+        title={clamped ? `Allowed range: ${min} to ${max} ${unit}` : undefined}
+        onFocus={() => setDraft(value.toFixed(digits))}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          commit(event.target.value);
+        }}
+        onBlur={(event) => {
+          commit(event.target.value);
+          setDraft(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') event.currentTarget.blur();
+        }}
+      />
+      <span className="control__unit">{unit}</span>
+    </span>
   );
 }
 

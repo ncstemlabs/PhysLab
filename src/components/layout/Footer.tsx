@@ -11,13 +11,14 @@ export function Footer() {
           <p>Explore the physics behind everything.</p>
         </div>
         <div className="footer__meta">
-          <span>Phase 02 · Gravity + Inertia online</span>
+          <span>Phase 03 · Gravity, Inertia + Projectile online</span>
           <span>Idealised models · SI units</span>
         </div>
         <nav className="footer__links" aria-label="Footer navigation">
           <a href="#/">Home</a>
           <a href="#/gravity">Gravity Lab</a>
           <a href="#/inertia">Inertia Lab</a>
+          <a href="#/projectile">Projectile Lab</a>
           <button type="button" className="footer__top" onClick={scrollToTop}>
             Back to top <span aria-hidden="true">↑</span>
           </button>

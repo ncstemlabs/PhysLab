@@ -6,6 +6,7 @@ import { useRoute } from './lib/router';
 import { GravityLabPage } from './modules/gravity/GravityLabPage';
 import { HomePage } from './modules/home/HomePage';
 import { InertiaLabPage } from './modules/inertia/InertiaLabPage';
+import { ProjectileLabPage } from './modules/projectile/ProjectileLabPage';
 
 export default function App() {
   const path = useRoute();
@@ -30,7 +31,10 @@ export default function App() {
           {path === '/' ? <HomePage /> : null}
           {path === '/gravity' ? <GravityLabPage /> : null}
           {path === '/inertia' ? <InertiaLabPage /> : null}
-          {path !== '/' && path !== '/gravity' && path !== '/inertia' ? <NotFound /> : null}
+          {path === '/projectile' ? <ProjectileLabPage /> : null}
+          {path !== '/' && path !== '/gravity' && path !== '/inertia' && path !== '/projectile' ? (
+            <NotFound />
+          ) : null}
         </div>
       </main>
       <Footer />
@@ -53,6 +57,9 @@ function NotFound() {
         </a>
         <a className="btn btn--secondary" href="#/inertia">
           Inertia Lab <span aria-hidden="true">→</span>
+        </a>
+        <a className="btn btn--secondary" href="#/projectile">
+          Projectile Lab <span aria-hidden="true">→</span>
         </a>
         <a className="btn btn--ghost" href="#/">
           Return home

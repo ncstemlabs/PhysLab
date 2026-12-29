@@ -9,6 +9,7 @@ interface NavBarProps {
 const LAB_LINKS = [
   { path: '/gravity', label: 'Gravity Lab' },
   { path: '/inertia', label: 'Inertia Lab' },
+  { path: '/projectile', label: 'Projectile Lab' },
 ] as const;
 
 export function NavBar({ path }: NavBarProps) {
@@ -103,7 +104,7 @@ export function NavBar({ path }: NavBarProps) {
               {lab.label}
             </a>
           ))}
-          <span className="nav__mobile-note">Two labs are live. More modules are in development.</span>
+          <span className="nav__mobile-note">Three labs are live. More modules are in development.</span>
         </nav>
       ) : null}
     </header>

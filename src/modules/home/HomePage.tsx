@@ -41,7 +41,7 @@ export function HomePage() {
               the relationships that govern motion, forces, and energy.
             </p>
             <div className="hero__actions">
-              <a className="btn btn--primary" href="#/gravity">
+              <a className="btn btn--secondary btn--hover-primary" href="#/gravity">
                 Open Gravity Lab <span aria-hidden="true">→</span>
               </a>
               <a className="btn btn--secondary" href="#/inertia">
@@ -167,7 +167,7 @@ export function HomePage() {
               </p>
             </div>
             <div className="cta-band__actions">
-              <a className="btn btn--primary" href="#/gravity">
+              <a className="btn btn--secondary btn--hover-primary" href="#/gravity">
                 Enter Gravity Lab <span aria-hidden="true">→</span>
               </a>
               <a className="btn btn--secondary" href="#/inertia">

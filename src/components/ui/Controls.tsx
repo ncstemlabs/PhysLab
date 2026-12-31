@@ -208,6 +208,8 @@ export interface SegmentOption<T extends string | number> {
 
 interface SegmentedProps<T extends string | number> {
   label?: string;
+  /** Accessible group name when there is no visible label. */
+  ariaLabel?: string;
   options: readonly SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -215,6 +217,7 @@ interface SegmentedProps<T extends string | number> {
 
 export function SegmentedControl<T extends string | number>({
   label,
+  ariaLabel,
   options,
   value,
   onChange,
@@ -222,7 +225,7 @@ export function SegmentedControl<T extends string | number>({
   return (
     <div className="control">
       {label ? <span className="control__label">{label}</span> : null}
-      <div className="segmented" role="group" aria-label={label}>
+      <div className="segmented" role="group" aria-label={ariaLabel ?? label}>
         {options.map((option) => (
           <button
             key={String(option.value)}

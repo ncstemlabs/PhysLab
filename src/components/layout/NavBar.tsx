@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from
 import { CONCEPTS } from '../../data/concepts';
 import { currentPath } from '../../lib/router';
 import { scrollToId } from '../../lib/scroll';
+import { EXPERIMENTS as COLLISIONS_EXPERIMENTS } from '../../modules/collisions/experiments/experiments';
 import { EXPERIMENTS as GRAVITY_EXPERIMENTS } from '../../modules/gravity/experiments/experiments';
 import { EXPERIMENTS as INERTIA_EXPERIMENTS } from '../../modules/inertia/experiments/experiments';
 import { EXPERIMENTS as PROJECTILE_EXPERIMENTS } from '../../modules/projectile/experiments/experiments';
@@ -18,6 +19,12 @@ const LAB_LINKS = [
     label: 'Projectile Lab',
     index: '03',
     experiments: PROJECTILE_EXPERIMENTS.length,
+  },
+  {
+    path: '/collisions',
+    label: 'Collisions Lab',
+    index: '04',
+    experiments: COLLISIONS_EXPERIMENTS.length,
   },
 ] as const;
 
@@ -242,7 +249,9 @@ export function NavBar({ path }: NavBarProps) {
               </span>
             </a>
           ))}
-          <span className="nav__mobile-note">Three labs are live. More modules are in development.</span>
+          <span className="nav__mobile-note">
+            {LAB_COUNT} labs are live. More modules are in development.
+          </span>
         </nav>
       ) : null}
     </header>

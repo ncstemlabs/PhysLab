@@ -50,6 +50,9 @@ export function HomePage() {
               <a className="btn btn--secondary" href="#/projectile">
                 Open Projectile Lab <span aria-hidden="true">→</span>
               </a>
+              <a className="btn btn--secondary" href="#/collisions">
+                Open Collisions Lab <span aria-hidden="true">→</span>
+              </a>
               <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
                 Browse concepts
               </button>
@@ -61,11 +64,11 @@ export function HomePage() {
               </div>
               <div>
                 <dt>Live labs</dt>
-                <dd>03</dd>
+                <dd>04</dd>
               </div>
               <div>
                 <dt>Guided experiments</dt>
-                <dd>12</dd>
+                <dd>17</dd>
               </div>
             </dl>
           </div>
@@ -95,8 +98,8 @@ export function HomePage() {
                 <span className="offer__index">02</span>
                 <h3>Simulate</h3>
                 <p>
-                  Live 2D experiments with adjustable gravity, mass, friction, launch angle, air
-                  resistance and initial conditions.
+                  Live experiments with adjustable gravity, mass, friction, launch angle, air
+                  resistance and collision conditions.
                 </p>
               </li>
               <li>
@@ -115,7 +118,7 @@ export function HomePage() {
             index="01"
             eyebrow="Concept library"
             title="The physics that shapes our world."
-            description="Gravity, Inertia and Projectile Motion are fully implemented. The remaining five modules are in development and will open in later phases."
+            description="Gravity, Inertia, Projectile Motion and Collisions are fully implemented. The remaining four modules are in development and will open in later phases."
           />
           <div className="concept-filter" role="group" aria-label="Filter concepts">
             {FILTERS.map((item) => {
@@ -159,11 +162,11 @@ export function HomePage() {
         <div className="container">
           <div className="cta-band">
             <div className="cta-band__text">
-              <p className="eyebrow">Three labs online</p>
-              <h2>Gravity, inertia and projectiles, from formula to motion.</h2>
+              <p className="eyebrow">Four labs online</p>
+              <h2>Gravity, inertia, projectiles and collisions, from formula to motion.</h2>
               <p>
-                Release objects in different gravity fields, push a cart along a track, or launch a
-                projectile at any angle and watch the two axes combine into a parabola.
+                Release objects in different gravity fields, push a cart along a track, launch a
+                projectile at any angle, or collide two objects and track momentum and energy.
               </p>
             </div>
             <div className="cta-band__actions">
@@ -175,6 +178,9 @@ export function HomePage() {
               </a>
               <a className="btn btn--secondary" href="#/projectile">
                 Enter Projectile Lab <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn btn--secondary" href="#/collisions">
+                Enter Collisions Lab <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

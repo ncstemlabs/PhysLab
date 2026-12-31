@@ -68,6 +68,7 @@ export const CONCEPTS: readonly Concept[] = [
     description:
       'Compare elastic and inelastic impacts, then track momentum and kinetic energy before and after two objects meet.',
     accent: '#ff8b9e',
+    path: '/collisions',
   },
   {
     id: 'friction',

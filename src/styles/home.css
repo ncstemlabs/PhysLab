@@ -928,9 +928,9 @@
 .cta-band {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
   overflow: hidden;
   padding: 38px 40px;
   border: 1px solid var(--line-strong);
@@ -960,6 +960,10 @@
   z-index: 1;
 }
 
+.cta-band__text {
+  max-width: 760px;
+}
+
 .cta-band__text h2 {
   margin-top: 10px;
   font-size: clamp(1.45rem, 2.4vw, 1.95rem);
@@ -980,14 +984,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  flex: none;
-}
-
-@media (max-width: 1080px) {
-  .cta-band {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 980px) {

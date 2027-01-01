@@ -3,6 +3,7 @@ import { CONCEPTS } from '../../data/concepts';
 import { currentPath } from '../../lib/router';
 import { scrollToId } from '../../lib/scroll';
 import { EXPERIMENTS as COLLISIONS_EXPERIMENTS } from '../../modules/collisions/experiments/experiments';
+import { EXPERIMENTS as FRICTION_EXPERIMENTS } from '../../modules/friction/experiments/experiments';
 import { EXPERIMENTS as GRAVITY_EXPERIMENTS } from '../../modules/gravity/experiments/experiments';
 import { EXPERIMENTS as INERTIA_EXPERIMENTS } from '../../modules/inertia/experiments/experiments';
 import { EXPERIMENTS as PROJECTILE_EXPERIMENTS } from '../../modules/projectile/experiments/experiments';
@@ -25,6 +26,12 @@ const LAB_LINKS = [
     label: 'Collisions Lab',
     index: '04',
     experiments: COLLISIONS_EXPERIMENTS.length,
+  },
+  {
+    path: '/friction',
+    label: 'Friction Lab',
+    index: '05',
+    experiments: FRICTION_EXPERIMENTS.length,
   },
 ] as const;
 

@@ -11,7 +11,7 @@ export function Footer() {
           <p>Explore the physics behind everything.</p>
         </div>
         <div className="footer__meta">
-          <span>Phase 04 · Gravity, Inertia, Projectile + Collisions online</span>
+          <span>Phase 05 · Five labs online: Gravity, Inertia, Projectile, Collisions + Friction</span>
           <span>Idealised models · SI units</span>
         </div>
         <nav className="footer__links" aria-label="Footer navigation">
@@ -20,6 +20,7 @@ export function Footer() {
           <a href="#/inertia">Inertia Lab</a>
           <a href="#/projectile">Projectile Lab</a>
           <a href="#/collisions">Collisions Lab</a>
+          <a href="#/friction">Friction Lab</a>
           <button type="button" className="footer__top" onClick={scrollToTop}>
             Back to top <span aria-hidden="true">↑</span>
           </button>

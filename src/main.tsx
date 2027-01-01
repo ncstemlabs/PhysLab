@@ -11,6 +11,7 @@ import './styles/graphs.css';
 import './styles/inertia.css';
 import './styles/projectile.css';
 import './styles/collisions.css';
+import './styles/friction.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element not found');

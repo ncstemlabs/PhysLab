@@ -53,6 +53,9 @@ export function HomePage() {
               <a className="btn btn--secondary" href="#/collisions">
                 Open Collisions Lab <span aria-hidden="true">→</span>
               </a>
+              <a className="btn btn--secondary" href="#/friction">
+                Open Friction Lab <span aria-hidden="true">→</span>
+              </a>
               <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
                 Browse concepts
               </button>
@@ -64,11 +67,11 @@ export function HomePage() {
               </div>
               <div>
                 <dt>Live labs</dt>
-                <dd>04</dd>
+                <dd>05</dd>
               </div>
               <div>
                 <dt>Guided experiments</dt>
-                <dd>17</dd>
+                <dd>22</dd>
               </div>
             </dl>
           </div>
@@ -118,7 +121,7 @@ export function HomePage() {
             index="01"
             eyebrow="Concept library"
             title="The physics that shapes our world."
-            description="Gravity, Inertia, Projectile Motion and Collisions are fully implemented. The remaining four modules are in development and will open in later phases."
+            description="Gravity, Inertia, Projectile Motion, Collisions and Friction are fully implemented. The remaining three modules are in development and will open in later phases."
           />
           <div className="concept-filter" role="group" aria-label="Filter concepts">
             {FILTERS.map((item) => {
@@ -162,11 +165,12 @@ export function HomePage() {
         <div className="container">
           <div className="cta-band">
             <div className="cta-band__text">
-              <p className="eyebrow">Four labs online</p>
-              <h2>Gravity, inertia, projectiles and collisions, from formula to motion.</h2>
+              <p className="eyebrow">Five labs online</p>
+              <h2>Gravity, inertia, projectiles, collisions and friction, from formula to motion.</h2>
               <p>
                 Release objects in different gravity fields, push a cart along a track, launch a
-                projectile at any angle, or collide two objects and track momentum and energy.
+                projectile at any angle, collide two objects and track momentum and energy, or
+                test static and kinetic friction on flat ground and slopes.
               </p>
             </div>
             <div className="cta-band__actions">
@@ -181,6 +185,9 @@ export function HomePage() {
               </a>
               <a className="btn btn--secondary" href="#/collisions">
                 Enter Collisions Lab <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn btn--secondary" href="#/friction">
+                Enter Friction Lab <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

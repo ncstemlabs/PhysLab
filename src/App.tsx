@@ -4,6 +4,7 @@ import { NavBar } from './components/layout/NavBar';
 import { ScrollProgress } from './components/layout/ScrollProgress';
 import { useRoute } from './lib/router';
 import { CollisionsLabPage } from './modules/collisions/CollisionsLabPage';
+import { FrictionLabPage } from './modules/friction/FrictionLabPage';
 import { GravityLabPage } from './modules/gravity/GravityLabPage';
 import { HomePage } from './modules/home/HomePage';
 import { InertiaLabPage } from './modules/inertia/InertiaLabPage';
@@ -34,11 +35,13 @@ export default function App() {
           {path === '/inertia' ? <InertiaLabPage /> : null}
           {path === '/projectile' ? <ProjectileLabPage /> : null}
           {path === '/collisions' ? <CollisionsLabPage /> : null}
+          {path === '/friction' ? <FrictionLabPage /> : null}
           {path !== '/' &&
           path !== '/gravity' &&
           path !== '/inertia' &&
           path !== '/projectile' &&
-          path !== '/collisions' ? (
+          path !== '/collisions' &&
+          path !== '/friction' ? (
             <NotFound />
           ) : null}
         </div>
@@ -69,6 +72,9 @@ function NotFound() {
         </a>
         <a className="btn btn--secondary" href="#/collisions">
           Collisions Lab <span aria-hidden="true">→</span>
+        </a>
+        <a className="btn btn--secondary" href="#/friction">
+          Friction Lab <span aria-hidden="true">→</span>
         </a>
         <a className="btn btn--ghost" href="#/">
           Return home

@@ -78,6 +78,7 @@ export const CONCEPTS: readonly Concept[] = [
     description:
       'Measure how normal force, surface pair and static versus kinetic friction change the resistance to sliding.',
     accent: '#ff9f6e',
+    path: '/friction',
   },
   {
     id: 'circular',

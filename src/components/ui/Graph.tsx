@@ -54,22 +54,38 @@ export function LineGraph({
   const [size, setSize] = useState({ width: 320, height: 150 });
   const [hoverX, setHoverX] = useState<number | null>(null);
 
-  const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (event.pointerType === 'touch') return;
-    const rect = event.currentTarget.getBoundingClientRect();
+  // The inspection cursor never runs ahead of the samples that exist so far.
+  const recordedMaxX = series.reduce((latest, item) => {
+    const end = item.points[item.points.length - 1]?.x;
+    return end !== undefined && end > latest ? end : latest;
+  }, 0);
+
+  const updateHoverFromClientX = (clientX: number, rect: DOMRect) => {
     if (rect.width <= 0) return;
-    const px = ((event.clientX - rect.left) / rect.width) * size.width;
+    const px = ((clientX - rect.left) / rect.width) * size.width;
     const plotWidth = Math.max(size.width - PAD.left - PAD.right, 20);
     const ratio = (px - PAD.left) / plotWidth;
     if (ratio < -0.04 || ratio > 1.04) {
       setHoverX(null);
       return;
     }
-    setHoverX(Math.min(Math.max(ratio, 0), 1) * Math.max(xMax, 1));
+    const time = Math.min(Math.max(ratio, 0), 1) * Math.max(xMax, 1);
+    setHoverX(Math.min(time, recordedMaxX));
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (event.pointerType === 'touch') return;
+    updateHoverFromClientX(event.clientX, event.currentTarget.getBoundingClientRect());
+  };
+
+  /** On touch screens a tap fixes the inspection cursor at that time. */
+  const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (event.pointerType !== 'touch') return;
+    updateHoverFromClientX(event.clientX, event.currentTarget.getBoundingClientRect());
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLCanvasElement>) => {
-    const limit = Math.max(xMax, 1);
+    const limit = Math.max(recordedMaxX, 0);
     const step = limit * (event.shiftKey ? 0.01 : 0.05);
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
@@ -132,6 +148,20 @@ export function LineGraph({
     })
     .join(', ');
 
+  const inspected =
+    hoverX === null
+      ? null
+      : (() => {
+          const time = Math.min(Math.max(hoverX, 0), recordedMaxX);
+          const values = series
+            .map((item) => {
+              const value = valueAt(item.points, time);
+              return value === null ? null : `${item.label} ${value.toFixed(2)}`;
+            })
+            .filter((value): value is string => value !== null);
+          return `Inspected t = ${time.toFixed(2)} s${values.length > 0 ? `: ${values.join(', ')}` : ''}`;
+        })();
+
   return (
     <figure className="graph-card">
       <figcaption className="graph-card__head">
@@ -146,11 +176,18 @@ export function LineGraph({
           tabIndex={0}
           aria-label={`${title}. ${yLabel}. Latest values: ${latest}. Use the left and right arrow keys to inspect earlier values.`}
           onPointerMove={handlePointerMove}
-          onPointerLeave={() => setHoverX(null)}
+          onPointerDown={handlePointerDown}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'touch') return;
+            setHoverX(null);
+          }}
           onKeyDown={handleKeyDown}
           onBlur={() => setHoverX(null)}
         />
       </div>
+      <span className="sr-only" role="status">
+        {inspected ? `${title}. ${inspected}` : ''}
+      </span>
     </figure>
   );
 }
@@ -185,11 +222,13 @@ function drawGraph(
   let yMin = 0;
   let yMax = 0;
   let pointCount = 0;
+  let recordedMaxX = 0;
   for (const item of series) {
     for (const point of item.points) {
       yMin = Math.min(yMin, point.y);
       yMax = Math.max(yMax, point.y);
       pointCount += 1;
+      recordedMaxX = Math.max(recordedMaxX, point.x);
     }
   }
   if (yMax - yMin < 1e-9) {
@@ -274,7 +313,6 @@ function drawGraph(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(emptyLabel, PAD.left + plotWidth / 2, PAD.top + plotHeight / 2);
-    return;
   }
 
   // Series.
@@ -354,11 +392,14 @@ function drawGraph(
     }
   }
 
-  // Hover cursor: crosshair, marked points and a compact tooltip.
-  if (cursorX !== undefined && cursorX >= 0 && cursorX <= xLimit) {
-    const cursorPx = xToPx(cursorX);
+  // Hover cursor: crosshair, marked points and a compact tooltip. The cursor
+  // is clamped to the newest recorded sample so it never invents future data.
+  const cursorAt =
+    cursorX === undefined ? undefined : Math.min(Math.max(cursorX, 0), recordedMaxX);
+  if (cursorAt !== undefined && cursorAt <= xLimit) {
+    const cursorPx = xToPx(cursorAt);
     const rows = series
-      .map((item) => ({ label: item.label, color: item.color, value: valueAt(item.points, cursorX) }))
+      .map((item) => ({ label: item.label, color: item.color, value: valueAt(item.points, cursorAt) }))
       .filter((row): row is { label: string; color: string; value: number } => row.value !== null);
 
     ctx.save();
@@ -380,7 +421,7 @@ function drawGraph(
     }
 
     if (rows.length > 0) {
-      const header = `t = ${cursorX.toFixed(2)} s`;
+      const header = `t = ${cursorAt.toFixed(2)} s`;
       const rowTexts = rows.map((row) => `${row.label}  ${row.value.toFixed(2)}`);
       ctx.font = `600 9px ${MONO}`;
       let contentWidth = ctx.measureText(header).width;

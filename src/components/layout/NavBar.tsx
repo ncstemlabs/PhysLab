@@ -6,6 +6,7 @@ import { EXPERIMENTS as COLLISIONS_EXPERIMENTS } from '../../modules/collisions/
 import { EXPERIMENTS as FRICTION_EXPERIMENTS } from '../../modules/friction/experiments/experiments';
 import { EXPERIMENTS as GRAVITY_EXPERIMENTS } from '../../modules/gravity/experiments/experiments';
 import { EXPERIMENTS as INERTIA_EXPERIMENTS } from '../../modules/inertia/experiments/experiments';
+import { EXPERIMENTS as MOTION_EXPERIMENTS } from '../../modules/motion/experiments/experiments';
 import { EXPERIMENTS as PROJECTILE_EXPERIMENTS } from '../../modules/projectile/experiments/experiments';
 
 interface NavBarProps {
@@ -32,6 +33,12 @@ const LAB_LINKS = [
     label: 'Friction Lab',
     index: '05',
     experiments: FRICTION_EXPERIMENTS.length,
+  },
+  {
+    path: '/motion',
+    label: 'Motion Lab',
+    index: '06',
+    experiments: MOTION_EXPERIMENTS.length,
   },
 ] as const;
 

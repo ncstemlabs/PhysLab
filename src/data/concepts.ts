@@ -49,6 +49,7 @@ export const CONCEPTS: readonly Concept[] = [
     description:
       'Read motion graphs, separate velocity from acceleration, and connect slope and area to the physical quantities they describe.',
     accent: '#f2b45f',
+    path: '/motion',
   },
   {
     id: 'projectile',

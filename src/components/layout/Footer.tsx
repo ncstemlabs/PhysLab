@@ -17,12 +17,13 @@ export function Footer() {
           <a href="#/projectile">Projectile Lab</a>
           <a href="#/collisions">Collisions Lab</a>
           <a href="#/friction">Friction Lab</a>
+          <a href="#/motion">Motion Lab</a>
           <button type="button" className="footer__top" onClick={scrollToTop}>
             Back to top <span aria-hidden="true">↑</span>
           </button>
         </nav>
         <div className="footer__meta">
-          <span>Phase 05 · Five labs online: Gravity, Inertia, Projectile, Collisions + Friction</span>
+          <span>Phase 06 · Six labs online: Gravity, Inertia, Motion, Projectile, Collisions + Friction</span>
           <span>Idealised models · SI units</span>
         </div>
       </div>

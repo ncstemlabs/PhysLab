@@ -8,6 +8,7 @@ import { FrictionLabPage } from './modules/friction/FrictionLabPage';
 import { GravityLabPage } from './modules/gravity/GravityLabPage';
 import { HomePage } from './modules/home/HomePage';
 import { InertiaLabPage } from './modules/inertia/InertiaLabPage';
+import { MotionLabPage } from './modules/motion/MotionLabPage';
 import { ProjectileLabPage } from './modules/projectile/ProjectileLabPage';
 
 export default function App() {
@@ -36,12 +37,14 @@ export default function App() {
           {path === '/projectile' ? <ProjectileLabPage /> : null}
           {path === '/collisions' ? <CollisionsLabPage /> : null}
           {path === '/friction' ? <FrictionLabPage /> : null}
+          {path === '/motion' ? <MotionLabPage /> : null}
           {path !== '/' &&
           path !== '/gravity' &&
           path !== '/inertia' &&
           path !== '/projectile' &&
           path !== '/collisions' &&
-          path !== '/friction' ? (
+          path !== '/friction' &&
+          path !== '/motion' ? (
             <NotFound />
           ) : null}
         </div>
@@ -75,6 +78,9 @@ function NotFound() {
         </a>
         <a className="btn btn--secondary" href="#/friction">
           Friction Lab <span aria-hidden="true">→</span>
+        </a>
+        <a className="btn btn--secondary" href="#/motion">
+          Motion Lab <span aria-hidden="true">→</span>
         </a>
         <a className="btn btn--ghost" href="#/">
           Return home

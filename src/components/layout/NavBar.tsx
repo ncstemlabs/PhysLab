@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from
 import { CONCEPTS } from '../../data/concepts';
 import { currentPath } from '../../lib/router';
 import { scrollToId } from '../../lib/scroll';
+import { CIRCULAR_EXPERIMENTS } from '../../modules/circular/experiments/experiments';
 import { EXPERIMENTS as COLLISIONS_EXPERIMENTS } from '../../modules/collisions/experiments/experiments';
 import { EXPERIMENTS as FRICTION_EXPERIMENTS } from '../../modules/friction/experiments/experiments';
 import { EXPERIMENTS as GRAVITY_EXPERIMENTS } from '../../modules/gravity/experiments/experiments';
@@ -39,6 +40,12 @@ const LAB_LINKS = [
     label: 'Motion Lab',
     index: '06',
     experiments: MOTION_EXPERIMENTS.length,
+  },
+  {
+    path: '/circular',
+    label: 'Circular Motion Lab',
+    index: '07',
+    experiments: CIRCULAR_EXPERIMENTS.length,
   },
 ] as const;
 

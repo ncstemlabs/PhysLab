@@ -42,6 +42,8 @@ interface SliderProps {
   min: number;
   max: number;
   step: number;
+  /** Optional range-input step; use "any" when the value depends on another control. */
+  sliderStep?: number | 'any';
   unit: string;
   digits?: number;
   hint?: string;
@@ -58,6 +60,7 @@ export function Slider({
   min,
   max,
   step,
+  sliderStep,
   unit,
   digits = 2,
   hint,
@@ -103,7 +106,7 @@ export function Slider({
         type="range"
         min={min}
         max={max}
-        step={step}
+        step={sliderStep ?? step}
         value={value}
         style={fill}
         aria-describedby={hintId}

@@ -87,8 +87,9 @@ export const CONCEPTS: readonly Concept[] = [
     name: 'Circular Motion',
     tagline: 'Centripetal acceleration',
     description:
-      'Keep an object on a circle and watch velocity turn while its speed stays constant. Relate force, radius and period.',
+      'Set an object moving along a circular path and watch its velocity turn, its inward acceleration change, and the centripetal force needed to hold it there.',
     accent: '#4cc9f0',
+    path: '/circular',
   },
   {
     id: 'energy',

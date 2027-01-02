@@ -3,6 +3,7 @@ import { Footer } from './components/layout/Footer';
 import { NavBar } from './components/layout/NavBar';
 import { ScrollProgress } from './components/layout/ScrollProgress';
 import { useRoute } from './lib/router';
+import { CircularLabPage } from './modules/circular/CircularLabPage';
 import { CollisionsLabPage } from './modules/collisions/CollisionsLabPage';
 import { FrictionLabPage } from './modules/friction/FrictionLabPage';
 import { GravityLabPage } from './modules/gravity/GravityLabPage';
@@ -38,13 +39,15 @@ export default function App() {
           {path === '/collisions' ? <CollisionsLabPage /> : null}
           {path === '/friction' ? <FrictionLabPage /> : null}
           {path === '/motion' ? <MotionLabPage /> : null}
+          {path === '/circular' ? <CircularLabPage /> : null}
           {path !== '/' &&
           path !== '/gravity' &&
           path !== '/inertia' &&
           path !== '/projectile' &&
           path !== '/collisions' &&
           path !== '/friction' &&
-          path !== '/motion' ? (
+          path !== '/motion' &&
+          path !== '/circular' ? (
             <NotFound />
           ) : null}
         </div>
@@ -81,6 +84,9 @@ function NotFound() {
         </a>
         <a className="btn btn--secondary" href="#/motion">
           Motion Lab <span aria-hidden="true">→</span>
+        </a>
+        <a className="btn btn--secondary" href="#/circular">
+          Circular Motion Lab <span aria-hidden="true">→</span>
         </a>
         <a className="btn btn--ghost" href="#/">
           Return home

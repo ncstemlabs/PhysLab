@@ -59,6 +59,9 @@ export function HomePage() {
               <a className="btn btn--secondary" href="#/motion">
                 Open Motion Lab <span aria-hidden="true">→</span>
               </a>
+              <a className="btn btn--secondary" href="#/circular">
+                Open Circular Motion Lab <span aria-hidden="true">→</span>
+              </a>
               <button className="btn btn--ghost" type="button" onClick={() => scrollToId('concepts')}>
                 Browse concepts
               </button>
@@ -70,11 +73,11 @@ export function HomePage() {
               </div>
               <div>
                 <dt>Live labs</dt>
-                <dd>06</dd>
+                <dd>07</dd>
               </div>
               <div>
                 <dt>Guided experiments</dt>
-                <dd>28</dd>
+                <dd>34</dd>
               </div>
             </dl>
           </div>
@@ -105,7 +108,8 @@ export function HomePage() {
                 <h3>Simulate</h3>
                 <p>
                   Live experiments with adjustable gravity, mass, friction, launch angle, air
-                  resistance, initial velocity, acceleration and collision conditions.
+                  resistance, initial velocity, acceleration, circular motion and collision
+                  conditions.
                 </p>
               </li>
               <li>
@@ -124,7 +128,7 @@ export function HomePage() {
             index="01"
             eyebrow="Concept library"
             title="The physics that shapes our world."
-            description="Gravity, Inertia, Motion, Projectile Motion, Collisions and Friction are fully implemented. The remaining two modules are in development and will open in later phases."
+            description="Gravity, Inertia, Motion, Projectile Motion, Collisions, Friction and Circular Motion are fully implemented. The Energy module is in development and will open in a later phase."
           />
           <div className="concept-filter" role="group" aria-label="Filter concepts">
             {FILTERS.map((item) => {
@@ -168,13 +172,14 @@ export function HomePage() {
         <div className="container">
           <div className="cta-band">
             <div className="cta-band__text">
-              <p className="eyebrow">Six labs online</p>
-              <h2>Six labs, from formula to motion.</h2>
+              <p className="eyebrow">Seven labs online</p>
+              <h2>Seven labs, from formula to motion.</h2>
               <p>
                 Release objects in different gravity fields, push a cart along a track, launch a
                 projectile at any angle, collide two objects and track momentum and energy, test
-                static and kinetic friction on flat ground and slopes, or set a starting position,
-                velocity and acceleration to read motion from three live graphs.
+                static and kinetic friction on flat ground and slopes, set a starting position,
+                velocity and acceleration to read motion from live graphs, or send an object around
+                a circular path and see how velocity and inward force keep it turning.
               </p>
             </div>
             <div className="cta-band__actions">
@@ -195,6 +200,9 @@ export function HomePage() {
               </a>
               <a className="btn btn--secondary" href="#/motion">
                 Enter Motion Lab <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn btn--secondary" href="#/circular">
+                Enter Circular Motion Lab <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
